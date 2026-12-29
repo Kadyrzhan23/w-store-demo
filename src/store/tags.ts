@@ -9,7 +9,7 @@ import { CATEGORY_LABEL, Product, STYLE_LABEL } from '../data/mock'
 export type CatalogParams = {
   q?: string
   brand?: string
-  cat?: string        // точная категория (original / clone-swiss / …)
+  cat?: string        // точная категория
   type?: string       // укрупнённо: orig | replica
   style?: string      // diver / dress / sport / pilot / chrono
   movement?: string   // автоподзавод / кварц / механика

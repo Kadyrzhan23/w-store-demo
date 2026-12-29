@@ -4,6 +4,7 @@ import WatchVisual from './WatchVisual'
 import Price from './Price'
 import { Product } from '../data/mock'
 import { useI18n } from '../i18n/engine'
+import { DEMO_PRICE } from '../money'
 import { tgLink } from '../contact'
 
 /* Футляр: прокрутка даёт одно число --p от 0 до 1, от него зависят крышка и свет.
@@ -56,7 +57,7 @@ export default function CaseHero({ watches }: { watches: Product[] }) {
         <div className="lid">
           <div className="lid-in">
             <h1>{t('site.h1')}</h1>
-            <p>{t('site.lead')}</p>
+            <p>{t(DEMO_PRICE === null ? 'site.lead' : 'site.leadDemo')}</p>
             <div className="lid-cta">
               <Link to="/catalog" className="btn btn-gold">{t('site.see')}</Link>
               <a href={tgLink(t('site.hello'))} target="_blank" rel="noreferrer" className="btn btn-line">{t('site.askTg')}</a>

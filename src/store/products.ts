@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import photos from '../data/photos.json'
 import { LOW_STOCK, Product, products as baseProducts } from '../data/mock'
 
 /* ============ Управление товарами (localStorage overrides) ============
@@ -12,6 +13,8 @@ export type EditableField =
   | 'diameter' | 'glass' | 'water' | 'reserve' | 'movement' | 'stock' | 'discount'
 
 export type ProductOverride = Partial<Pick<Product, EditableField>>
+
+const hasPhoto = (id: number) => Number(String(id) in photos)
 
 const KEY = 'chasi-products'
 
@@ -92,8 +95,8 @@ export function useProduct(id: number): Product | undefined {
   return useProducts().find(p => p.id === id)
 }
 
-/* Витрина: только оригинальные часы. CRM работает с полным списком. */
+/* Витрина: только оригинальные часы, сначала те, у которых есть фото. CRM работает с полным списком. */
 export function useShopProducts(): Product[] {
-  return useProducts().filter(p => p.category === 'original')
+  return useProducts().filter(p => p.category === 'original').sort((a, b) => hasPhoto(b.id) - hasPhoto(a.id))
 }
 export const isShopProduct = (id: number) => baseProducts.some(p => p.id === id && p.category === 'original')

@@ -6,7 +6,7 @@ import { effectivePrice, hasOverride, resetProduct, updateProduct, useProduct } 
 import { productTags } from '../store/tags'
 import { toast } from '../toast'
 
-const CATS: Category[] = ['original', 'clone-swiss', 'clone-mech', 'aaaa', 'aaa']
+const CATS: Category[] = ['original']
 const STYLES = Object.keys(STYLE_LABEL) as Style[]
 const GENDERS = ['муж', 'жен', 'унисекс'] as const
 const MOVEMENTS = ['автоподзавод', 'кварц', 'механика'] as const

@@ -1,13 +1,11 @@
-import { createContext, useContext, useEffect, useState } from 'react'
-import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { createContext, lazy, Suspense, useContext, useEffect, useState } from 'react'
+import { HashRouter, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import Catalog from './pages/Catalog'
 import Product from './pages/Product'
 import GiftSets from './pages/GiftSets'
 import Cart from './pages/Cart'
 import Account from './pages/Account'
-import Admin from './pages/Admin'
-import ProductEdit from './pages/ProductEdit'
 import Loyalty from './pages/Loyalty'
 import WishlistPage from './pages/Wishlist'
 import Passport from './pages/Passport'
@@ -16,7 +14,13 @@ import { WishlistProvider, useWishlist } from './store/wishlist'
 import { I18nProvider, LANGS, useI18n } from './i18n/engine'
 import { initTelegram } from './telegram'
 import { CHANNEL, INSTAGRAM, MAP_URL, PHONE, PHONE_LABEL, tgLink } from './contact'
+import { DEMO_PRICE } from './money'
 import { onToast, toast, ToastMsg } from './toast'
+
+/* Раздел сотрудников работает только при запуске на своём компьютере (npm run dev).
+   В публичную сборку его код и данные не попадают. */
+const Admin = import.meta.env.DEV ? lazy(() => import('./pages/Admin')) : null
+const ProductEdit = import.meta.env.DEV ? lazy(() => import('./pages/ProductEdit')) : null
 
 /* ---------- auth (демо) ---------- */
 const AuthCtx = createContext<{ authed: boolean; toggle: () => void }>({ authed: false, toggle: () => {} })
@@ -139,7 +143,7 @@ function Footer() {
           <a href={INSTAGRAM} target="_blank" rel="noreferrer">Instagram</a>
         </div>
       </div>
-      <div className="foot-bottom"><span>{t('footer.copyright')}</span><span>{t('footer.payments')}</span></div>
+      <div className="foot-bottom"><span>{t('footer.copyright')}</span>{DEMO_PRICE === null && <span>{t('footer.payments')}</span>}</div>
     </footer>
   )
 }
@@ -189,9 +193,10 @@ export default function App() {
               <Route path="/wishlist" element={<WishlistPage />} />
               <Route path="/cart" element={<Cart />} />
               <Route path="/account" element={<Account />} />
-              <Route path="/admin" element={<Admin />} />
-              <Route path="/admin/product/:id" element={<ProductEdit />} />
+              {Admin && <Route path="/admin" element={<Suspense><Admin /></Suspense>} />}
+              {ProductEdit && <Route path="/admin/product/:id" element={<Suspense><ProductEdit /></Suspense>} />}
               <Route path="/passport/:serial" element={<Passport />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
             <Footer />
           </div>

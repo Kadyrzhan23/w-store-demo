@@ -8,7 +8,7 @@ import { Lang } from './engine'
 type Dict = Record<string, unknown>
 
 const ru: Dict = {
-  site: {"h1": "Оригинальные часы в Ташкенте", "lead": "Откройте футляр и выберите свои. Цена видна сразу, вопрос можно задать в Telegram.", "see": "Смотреть часы", "askTg": "Написать в Telegram", "ask": "Написать", "hint": "Листайте, чтобы открыть футляр", "noPhoto": "фото готовится", "hello": "Здравствуйте! Хочу подобрать часы.", "askText": "Здравствуйте! Интересуют часы {name}, {price}. Они в наличии?", "pickTitle": "Выберите свои", "all": "Все модели: {n}", "details": "Подробнее", "afterTitle": "После покупки", "founderSign": "Сардор, основатель", "visitTitle": "Приходите примерить", "route": "Построить маршрут", "demo": "Демоверсия: оплаты на сайте нет, цены условные. Настоящую цену уточняйте в Telegram.", "logout": "Выйти", "menu": "Меню", "channel": "Канал в Telegram", "call": "Позвонить", "address": "Адрес", "sort": "Порядок", "orderHead": "Здравствуйте! Заказ {id} с сайта:", "openChat": "Открыть чат", "bookText": "Здравствуйте! Запишите на ТО. {name}, {phone}. Часы: {watch}. Удобный день: {date}.", "photo": "Фото {n}"},
+  site: {"h1": "Оригинальные часы в Ташкенте", "lead": "Откройте футляр и выберите свои. Цена видна сразу, вопрос можно задать в Telegram.", "leadDemo": "Откройте футляр и выберите свои. Цену и наличие подскажем в Telegram.", "askDemo": "Здравствуйте! Интересуют часы {name}. Сколько они стоят и есть ли в наличии?", "see": "Смотреть часы", "askTg": "Написать в Telegram", "ask": "Написать", "hint": "Листайте, чтобы открыть футляр", "noPhoto": "фото готовится", "hello": "Здравствуйте! Хочу подобрать часы.", "askText": "Здравствуйте! Интересуют часы {name}, {price}. Они в наличии?", "pickTitle": "Выберите свои", "all": "Все модели: {n}", "details": "Подробнее", "afterTitle": "После покупки", "founderSign": "Сардор, основатель", "visitTitle": "Приходите примерить", "route": "Построить маршрут", "demo": "Демоверсия: оплаты на сайте нет, цены условные. Настоящую цену уточняйте в Telegram.", "logout": "Выйти", "menu": "Меню", "channel": "Канал в Telegram", "call": "Позвонить", "address": "Адрес", "sort": "Порядок", "orderHead": "Здравствуйте! Заказ {id} с сайта:", "openChat": "Открыть чат", "bookText": "Здравствуйте! Запишите на ТО. {name}, {phone}. Часы: {watch}. Удобный день: {date}.", "photo": "Фото {n}"},
   nav: { home: 'Главная', catalog: 'Каталог', gifts: 'Наборы', account: 'Кабинет', crm: 'CRM · демо' },
   common: {
     login: 'Войти', addToCart: 'В корзину', 
@@ -93,8 +93,8 @@ const ru: Dict = {
   },
   pay: { cod: 'Оплата при получении' },
   enum: {
-    cat: { original: 'Оригинал', 'clone-swiss': '1:1 клон · Swiss механизм', 'clone-mech': '1:1 клон', aaaa: 'AAAA копия', aaa: 'AAA копия' },
-    catShort: { original: 'Оригинал', 'clone-swiss': '1:1 клон', 'clone-mech': '1:1 клон', aaaa: 'AAAA копия', aaa: 'AAA копия' },
+    cat: { original: 'Оригинал' },
+    catShort: { original: 'Оригинал' },
     style: { diver: 'Дайверские', dress: 'Классика', sport: 'Спорт', pilot: 'Пилот', chrono: 'Хронограф' },
     movement: { 'автоподзавод': 'автоподзавод', 'кварц': 'кварц', 'механика': 'механика' },
     glassFull: { 'сапфировое': 'сапфировое (не царапается)', 'минеральное': 'минеральное' },
@@ -106,7 +106,7 @@ const ru: Dict = {
 }
 
 const en: Dict = {
-  site: {"h1": "Genuine watches in Tashkent", "lead": "Open the case and choose yours. Every price is shown, and you can ask a question on Telegram.", "see": "See the watches", "askTg": "Message on Telegram", "ask": "Message", "hint": "Scroll to open the case", "noPhoto": "photo coming", "hello": "Hello! I would like help choosing a watch.", "askText": "Hello! I am interested in the {name}, {price}. Is it in stock?", "pickTitle": "Choose yours", "all": "All models: {n}", "details": "Details", "afterTitle": "After you buy", "founderSign": "Sardor, founder", "visitTitle": "Come and try one on", "route": "Get directions", "demo": "Demo version: no payments here, prices are placeholders. Ask for the real price on Telegram.", "logout": "Log out", "menu": "Menu", "channel": "Telegram channel", "call": "Call", "address": "Address", "sort": "Order", "orderHead": "Hello! Order {id} from the website:", "openChat": "Open the chat", "bookText": "Hello! Please book a service. {name}, {phone}. Watch: {watch}. Preferred day: {date}.", "photo": "Photo {n}"},
+  site: {"h1": "Genuine watches in Tashkent", "lead": "Open the case and choose yours. Every price is shown, and you can ask a question on Telegram.", "leadDemo": "Open the case and choose yours. Ask us on Telegram for price and availability.", "askDemo": "Hello! I am interested in the {name}. What is the price, and is it in stock?", "see": "See the watches", "askTg": "Message on Telegram", "ask": "Message", "hint": "Scroll to open the case", "noPhoto": "photo coming", "hello": "Hello! I would like help choosing a watch.", "askText": "Hello! I am interested in the {name}, {price}. Is it in stock?", "pickTitle": "Choose yours", "all": "All models: {n}", "details": "Details", "afterTitle": "After you buy", "founderSign": "Sardor, founder", "visitTitle": "Come and try one on", "route": "Get directions", "demo": "Demo version: no payments here, prices are placeholders. Ask for the real price on Telegram.", "logout": "Log out", "menu": "Menu", "channel": "Telegram channel", "call": "Call", "address": "Address", "sort": "Order", "orderHead": "Hello! Order {id} from the website:", "openChat": "Open the chat", "bookText": "Hello! Please book a service. {name}, {phone}. Watch: {watch}. Preferred day: {date}.", "photo": "Photo {n}"},
   nav: { home: 'Home', catalog: 'Catalog', gifts: 'Gift Sets', account: 'Account', crm: 'CRM · demo' },
   common: {
     login: 'Log in', addToCart: 'Add to cart', 
@@ -191,8 +191,8 @@ const en: Dict = {
   },
   pay: { cod: 'Cash on delivery' },
   enum: {
-    cat: { original: 'Original', 'clone-swiss': '1:1 clone · Swiss movement', 'clone-mech': '1:1 clone', aaaa: 'AAAA copy', aaa: 'AAA copy' },
-    catShort: { original: 'Original', 'clone-swiss': '1:1 clone', 'clone-mech': '1:1 clone', aaaa: 'AAAA copy', aaa: 'AAA copy' },
+    cat: { original: 'Original' },
+    catShort: { original: 'Original' },
     style: { diver: 'Diver', dress: 'Dress', sport: 'Sport', pilot: 'Pilot', chrono: 'Chronograph' },
     movement: { 'автоподзавод': 'automatic', 'кварц': 'quartz', 'механика': 'manual' },
     glassFull: { 'сапфировое': 'sapphire (scratch-proof)', 'минеральное': 'mineral' },
@@ -204,7 +204,7 @@ const en: Dict = {
 }
 
 const uz: Dict = {
-  site: {"h1": "Toshkentda original soatlar", "lead": "Qutini oching va oʻzingiznikini tanlang. Narx darhol koʻrinadi, savolni Telegramda berish mumkin.", "see": "Soatlarni koʻrish", "askTg": "Telegramda yozish", "ask": "Yozish", "hint": "Qutini ochish uchun pastga suring", "noPhoto": "surat tayyorlanmoqda", "hello": "Assalomu alaykum! Soat tanlamoqchiman.", "askText": "Assalomu alaykum! {name} soati qiziqtiryapti, {price}. Mavjudmi?", "pickTitle": "Oʻzingiznikini tanlang", "all": "Barcha modellar: {n}", "details": "Batafsil", "afterTitle": "Xariddan keyin", "founderSign": "Sardor, asoschi", "visitTitle": "Kelib taqib koʻring", "route": "Yoʻnalishni ochish", "demo": "Demo versiya: saytda toʻlov yoʻq, narxlar shartli. Haqiqiy narxni Telegramda soʻrang.", "logout": "Chiqish", "menu": "Menyu", "channel": "Telegram kanali", "call": "Qoʻngʻiroq", "address": "Manzil", "sort": "Tartib", "orderHead": "Assalomu alaykum! Saytdan {id} buyurtma:", "openChat": "Chatni ochish", "bookText": "Assalomu alaykum! Texnik xizmatga yozib qoʻying. {name}, {phone}. Soat: {watch}. Qulay kun: {date}.", "photo": "{n}-surat"},
+  site: {"h1": "Toshkentda original soatlar", "lead": "Qutini oching va oʻzingiznikini tanlang. Narx darhol koʻrinadi, savolni Telegramda berish mumkin.", "leadDemo": "Qutini oching va oʻzingiznikini tanlang. Narxi va mavjudligini Telegramda aytamiz.", "askDemo": "Assalomu alaykum! {name} soati qiziqtiryapti. Narxi qancha va mavjudmi?", "see": "Soatlarni koʻrish", "askTg": "Telegramda yozish", "ask": "Yozish", "hint": "Qutini ochish uchun pastga suring", "noPhoto": "surat tayyorlanmoqda", "hello": "Assalomu alaykum! Soat tanlamoqchiman.", "askText": "Assalomu alaykum! {name} soati qiziqtiryapti, {price}. Mavjudmi?", "pickTitle": "Oʻzingiznikini tanlang", "all": "Barcha modellar: {n}", "details": "Batafsil", "afterTitle": "Xariddan keyin", "founderSign": "Sardor, asoschi", "visitTitle": "Kelib taqib koʻring", "route": "Yoʻnalishni ochish", "demo": "Demo versiya: saytda toʻlov yoʻq, narxlar shartli. Haqiqiy narxni Telegramda soʻrang.", "logout": "Chiqish", "menu": "Menyu", "channel": "Telegram kanali", "call": "Qoʻngʻiroq", "address": "Manzil", "sort": "Tartib", "orderHead": "Assalomu alaykum! Saytdan {id} buyurtma:", "openChat": "Chatni ochish", "bookText": "Assalomu alaykum! Texnik xizmatga yozib qoʻying. {name}, {phone}. Soat: {watch}. Qulay kun: {date}.", "photo": "{n}-surat"},
   nav: { home: 'Bosh sahifa', catalog: 'Katalog', gifts: 'Toʻplamlar', account: 'Kabinet', crm: 'CRM · demo' },
   common: {
     login: 'Kirish', addToCart: 'Savatga', 
@@ -289,8 +289,8 @@ const uz: Dict = {
   },
   pay: { cod: 'Yetkazib berilganda toʻlov' },
   enum: {
-    cat: { original: 'Original', 'clone-swiss': '1:1 klon · Swiss mexanizm', 'clone-mech': '1:1 klon', aaaa: 'AAAA nusxa', aaa: 'AAA nusxa' },
-    catShort: { original: 'Original', 'clone-swiss': '1:1 klon', 'clone-mech': '1:1 klon', aaaa: 'AAAA nusxa', aaa: 'AAA nusxa' },
+    cat: { original: 'Original' },
+    catShort: { original: 'Original' },
     style: { diver: 'Dayver', dress: 'Klassika', sport: 'Sport', pilot: 'Pilot', chrono: 'Xronograf' },
     movement: { 'автоподзавод': 'avtomatik', 'кварц': 'kvarts', 'механика': 'mexanik' },
     glassFull: { 'сапфировое': 'sapfir (tirnalmaydi)', 'минеральное': 'mineral' },

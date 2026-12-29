@@ -9,7 +9,7 @@ import { useShopProducts } from '../store/products'
 import { useI18n } from '../i18n/engine'
 import { MAP_URL, PHONE, PHONE_LABEL } from '../contact'
 
-const FEATURED = [2, 1, 13, 3]
+const FEATURED = [2, 3, 14, 17]
 const CLOSE_UP = 17
 
 export default function Home() {
