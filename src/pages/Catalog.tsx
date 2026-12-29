@@ -1,32 +1,22 @@
+import { currency } from '../money'
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import WatchVisual from '../components/WatchVisual'
-import { brands, Category, products, Style, STYLE_LABEL } from '../data/mock'
-import { useAuth } from '../App'
-import { effectivePrice, isLowStock, useProducts } from '../store/products'
-import { catalogLink } from '../store/tags'
-import EarnBadge from '../components/EarnBadge'
+import { useSearchParams } from 'react-router-dom'
+import WatchCard from '../components/WatchCard'
+import { Style, STYLE_LABEL } from '../data/mock'
+import { useShopProducts } from '../store/products'
 import { useI18n } from '../i18n/engine'
-import { useReveal, useCardTilt } from '../hooks/cardMotion'
 
 type Wrist = 'any' | 'slim' | 'mid' | 'wide'
 const WRIST_KEY: Record<Wrist, string> = {
   any: 'catalog.wristAny', slim: 'catalog.wristSlim', mid: 'catalog.wristMid', wide: 'catalog.wristWide',
 }
 
-type PType = 'all' | 'orig' | 'replica'
 type Avail = 'all' | 'in' | 'order'
 
-const CATS: (Category | 'all')[] = ['all', 'original', 'clone-swiss', 'clone-mech', 'aaaa', 'aaa']
-
 export default function Catalog() {
-  const { authed } = useAuth()
-  const navigate = useNavigate()
-  const { t } = useI18n()
-  const catLabel = (c: Category | 'all') => (c === 'all' ? t('catalog.all') : t(`enum.cat.${c}`))
+  const { t, lang } = useI18n()
   const [sp] = useSearchParams()
   const [q, setQ] = useState('')
-  const [cat, setCat] = useState<Category | 'all'>('all')
   const [selBrands, setSelBrands] = useState<string[]>([])
   const [gender, setGender] = useState<'все' | 'муж' | 'жен' | 'унисекс'>('все')
   const [styles, setStyles] = useState<Style[]>([])
@@ -36,7 +26,6 @@ export default function Catalog() {
   const [reserve60, setReserve60] = useState(false)
   const [sapphire, setSapphire] = useState(false)
   const [avail, setAvail] = useState<Avail>('all')
-  const [ptype, setPType] = useState<PType>('all')
   const [movement, setMovement] = useState('')
   const [sort, setSort] = useState('pop')
   const [filtersOpen, setFiltersOpen] = useState(false)
@@ -45,15 +34,11 @@ export default function Catalog() {
   // Работает и при переходе по тегу на уже открытый каталог.
   useEffect(() => {
     setQ(sp.get('q') ?? '')
-    const c = sp.get('cat') as Category | null
-    setCat(c && CATS.includes(c) ? c : 'all')
     setSelBrands(sp.getAll('brand'))
     const st = sp.get('style') as Style | null
     setStyles(st && st in STYLE_LABEL ? [st] : [])
     const s = sp.get('stock')
     setAvail(s === 'in' ? 'in' : s === 'order' ? 'order' : 'all')
-    const t = sp.get('type')
-    setPType(t === 'orig' ? 'orig' : t === 'replica' ? 'replica' : 'all')
     setMovement(sp.get('movement') ?? '')
   }, [sp])
 
@@ -63,14 +48,11 @@ export default function Catalog() {
     return () => document.body.classList.remove('no-scroll')
   }, [filtersOpen])
 
-  const shopProducts = useProducts()
+  const shopProducts = useShopProducts()
 
   const list = useMemo(() => {
     let r = shopProducts.filter(p => {
       if (q && !(p.name + ' ' + p.brand).toLowerCase().includes(q.toLowerCase())) return false
-      if (cat !== 'all' && p.category !== cat) return false
-      if (ptype === 'orig' && p.category !== 'original') return false
-      if (ptype === 'replica' && p.category === 'original') return false
       if (movement && p.movement !== movement) return false
       if (selBrands.length && !selBrands.includes(p.brand)) return false
       if (gender !== 'все' && p.gender !== gender) return false
@@ -91,25 +73,21 @@ export default function Catalog() {
     if (sort === 'desc') r = [...r].sort((a, b) => b.price - a.price)
     if (sort === 'dia') r = [...r].sort((a, b) => a.diameter - b.diameter)
     return r
-  }, [shopProducts, q, cat, ptype, movement, selBrands, gender, styles, pMin, pMax, wrist, water300, reserve60, sapphire, avail, sort])
+  }, [shopProducts, q, movement, selBrands, gender, styles, pMin, pMax, wrist, water300, reserve60, sapphire, avail, sort])
 
-  useReveal(list.length)
-  useCardTilt(list.length)
-
-  const brandCount = (b: string) => products.filter(p => p.brand === b).length
+  const brands = [...new Set(shopProducts.map(p => p.brand))].sort()
+  const brandCount = (b: string) => shopProducts.filter(p => p.brand === b).length
 
   const reset = () => {
-    setQ(''); setCat('all'); setSelBrands([]); setGender('все'); setStyles([])
+    setQ(''); setSelBrands([]); setGender('все'); setStyles([])
     setPMin(''); setPMax(''); setWrist('any'); setWater300(false); setReserve60(false); setSapphire(false)
-    setAvail('all'); setPType('all'); setMovement('')
+    setAvail('all'); setMovement('')
   }
 
   // Активные фильтры-теги — снимаемые чипы над списком
   const genderKey = gender === 'муж' ? 'муж' : gender === 'жен' ? 'жен' : 'унисекс'
   const activeFilters: { label: string; clear: () => void }[] = []
   if (q) activeFilters.push({ label: `${t('catalog.filters')} ${q}`, clear: () => setQ('') })
-  if (ptype !== 'all') activeFilters.push({ label: ptype === 'orig' ? t('enum.cat.original') : t('enum.replica'), clear: () => setPType('all') })
-  if (cat !== 'all') activeFilters.push({ label: t(`enum.cat.${cat}`), clear: () => setCat('all') })
   selBrands.forEach(b => activeFilters.push({ label: b, clear: () => setSelBrands(s => s.filter(x => x !== b)) }))
   styles.forEach(s => activeFilters.push({ label: t(`enum.style.${s}`), clear: () => setStyles(x => x.filter(y => y !== s)) }))
   if (movement) activeFilters.push({ label: t(`enum.movement.${movement}`), clear: () => setMovement('') })
@@ -118,9 +96,8 @@ export default function Catalog() {
 
   return (
     <>
-      <section style={{ padding: '50px 4vw 10px' }}>
-        <span className="sec-label">{t('catalog.label')}</span>
-        <h1 className="big" style={{ fontSize: 'clamp(2.4rem,4.5vw,4rem)' }}>{t('catalog.titleA')} <em>{t('catalog.titleEm')}</em> {t('catalog.titleB')}</h1>
+      <section className="top">
+        <h1 className="big">{t('catalog.titleA')} {t('catalog.titleEm')} {t('catalog.titleB')}</h1>
       </section>
 
       <div className="catalog">
@@ -131,25 +108,16 @@ export default function Catalog() {
         <aside className={`filters ${filtersOpen ? 'open' : ''}`}>
           <div className="filters-m-head">
             <span>{t('catalog.filtersBtn')}</span>
-            <button className="filters-close" aria-label="Закрыть" onClick={() => setFiltersOpen(false)}>✕</button>
+            <button className="filters-close" aria-label={t('book.close')} onClick={() => setFiltersOpen(false)}>✕</button>
           </div>
-          <input className="search-inp" placeholder={t('catalog.search')} value={q} onChange={e => setQ(e.target.value)} />
-
-          <div className="fgroup">
-            <h4>{t('catalog.classTitle')}</h4>
-            <div className="chips">
-              {CATS.map(c => (
-                <button key={c} className={`chip ${cat === c ? 'on' : ''}`} onClick={() => setCat(c)}>{catLabel(c)}</button>
-              ))}
-            </div>
-          </div>
+          <input className="search-inp" aria-label={t('catalog.search')} placeholder={t('catalog.search')} value={q} onChange={e => setQ(e.target.value)} />
 
           <div className="fgroup">
             <h4>{t('catalog.wristTitle')}</h4>
-            <select className="select" style={{ width: '100%' }} value={wrist} onChange={e => setWrist(e.target.value as Wrist)}>
+            <select className="select" aria-label={t('catalog.wristTitle')} style={{ width: '100%' }} value={wrist} onChange={e => setWrist(e.target.value as Wrist)}>
               {(Object.keys(WRIST_KEY) as Wrist[]).map(w => <option key={w} value={w}>{t(WRIST_KEY[w])}</option>)}
             </select>
-            <div className="muted" style={{ fontSize: '.7rem', marginTop: 10, lineHeight: 1.6 }}>
+            <div className="muted" style={{ fontSize: '.875rem', marginTop: 10, lineHeight: 1.6 }}>
               {t('catalog.wristHint')}
             </div>
           </div>
@@ -189,11 +157,11 @@ export default function Catalog() {
           </div>
 
           <div className="fgroup">
-            <h4>{t('catalog.priceTitle')}</h4>
+            <h4>{t('catalog.priceTitle', { cur: currency(lang) })}</h4>
             <div className="range-row">
-              <input type="number" placeholder={t('catalog.from')} value={pMin} onChange={e => setPMin(e.target.value)} />
+              <input type="number" aria-label={t('catalog.priceTitle', { cur: currency(lang) }) + ' ' + t('catalog.from')} placeholder={t('catalog.from')} value={pMin} onChange={e => setPMin(e.target.value)} />
               <span className="muted">—</span>
-              <input type="number" placeholder={t('catalog.to')} value={pMax} onChange={e => setPMax(e.target.value)} />
+              <input type="number" aria-label={t('catalog.priceTitle', { cur: currency(lang) }) + ' ' + t('catalog.to')} placeholder={t('catalog.to')} value={pMax} onChange={e => setPMax(e.target.value)} />
             </div>
           </div>
 
@@ -215,12 +183,12 @@ export default function Catalog() {
         <div>
           {/* мобильная кнопка открытия фильтров */}
           <button className="filters-toggle" onClick={() => setFiltersOpen(true)}>
-            ☰ {t('catalog.filtersBtn')}{activeFilters.length > 0 && ` · ${activeFilters.length}`}
+            {t('catalog.filtersBtn')}{activeFilters.length > 0 && ` · ${activeFilters.length}`}
           </button>
 
           <div className="cat-top">
-            <div className="muted" style={{ fontSize: '.82rem' }}>{t('catalog.found')} <b style={{ color: 'var(--gold2)' }}>{list.length}</b></div>
-            <select className="select" value={sort} onChange={e => setSort(e.target.value)}>
+            <div className="muted" style={{ fontSize: '.875rem' }}>{t('catalog.found')} <b style={{ color: 'var(--gold2)' }}>{list.length}</b></div>
+            <select className="select" aria-label={t('site.sort')} value={sort} onChange={e => setSort(e.target.value)}>
               <option value="pop">{t('catalog.sortPop')}</option>
               <option value="asc">{t('catalog.sortAsc')}</option>
               <option value="desc">{t('catalog.sortDesc')}</option>
@@ -230,7 +198,7 @@ export default function Catalog() {
 
           {activeFilters.length > 0 && (
             <div className="active-filters">
-              <span className="muted" style={{ fontSize: '.72rem', letterSpacing: '.1em', textTransform: 'uppercase' }}>{t('catalog.filters')}</span>
+              <span className="muted" style={{ fontSize: '.875rem' }}>{t('catalog.filters')}</span>
               {activeFilters.map((f, i) => (
                 <button key={i} className="afchip" onClick={f.clear}>{f.label} <span>✕</span></button>
               ))}
@@ -242,36 +210,7 @@ export default function Catalog() {
             <div className="empty">{t('catalog.empty')}</div>
           )}
 
-          <div className="grid3">
-            {list.map((p, i) => (
-              <div key={p.id} className="card tilt-card reveal" style={{ transitionDelay: `${(i % 3) * 0.06}s` }} onClick={() => navigate(`/product/${p.id}`)}>
-                {/* слева сверху — тип товара + скидка (клик = фильтр) */}
-                <div className="card-corner left">
-                  <Link className={`cbadge ${p.category === 'original' ? 'orig' : 'copy'}`} to={catalogLink({ cat: p.category })} onClick={e => e.stopPropagation()}>{t(`enum.catShort.${p.category}`)}</Link>
-                  {p.discount > 0 && <span className="cbadge gold">−{p.discount}%</span>}
-                </div>
-                {/* справа сверху — наличие / остаток (клик = фильтр) */}
-                <div className="card-corner right">
-                  {!p.inStock
-                    ? <Link className="cbadge stock-order" to={catalogLink({ stock: 'order' })} onClick={e => e.stopPropagation()}>{t('enum.stockOrder')}</Link>
-                    : isLowStock(p)
-                      ? <Link className="cbadge stock-low" to={catalogLink({ stock: 'in' })} onClick={e => e.stopPropagation()}>{t('enum.stockLeft', { n: p.stock })}</Link>
-                      : <Link className="cbadge stock-ok" to={catalogLink({ stock: 'in' })} onClick={e => e.stopPropagation()}>{t('enum.stockIn')}</Link>}
-                </div>
-                <div className="w"><WatchVisual product={p} /></div>
-                <h3>{p.name}</h3>
-                <div className="cat">{p.brand} · ⌀{p.diameter}мм</div>
-                <div className={`price ${authed ? '' : 'locked'}`} style={{ marginTop: 12 }}>
-                  {p.discount > 0
-                    ? <><s className="muted" style={{ fontSize: '.85rem', marginRight: 8 }}>{p.price.toLocaleString('ru-RU')} $</s>{effectivePrice(p).toLocaleString('ru-RU')} $</>
-                    : <>{p.price.toLocaleString('ru-RU')} $</>}
-                </div>
-                <div className="lock-note">{t('common.priceLocked')}</div>
-                <EarnBadge product={p} />
-                <div className="card-cta muted">{t('common.openCard')}</div>
-              </div>
-            ))}
-          </div>
+          <div className="watches three">{list.map(p => <WatchCard key={p.id} p={p} />)}</div>
         </div>
       </div>
     </>

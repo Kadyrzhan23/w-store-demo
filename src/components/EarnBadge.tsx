@@ -39,7 +39,7 @@ export default function EarnBadge({ product, variant = 'card' }: { product: Prod
   if (variant === 'page') {
     return (
       <div className="earn-note">
-        {pts > 0 && <>✦ {t('common.earnNote', { n: fmt(pts) })}</>}
+        {pts > 0 && <> {t('common.earnNote', { n: fmt(pts) })}</>}
         {pts > 0 && bonus && ' · '}
         {bonus}
       </div>

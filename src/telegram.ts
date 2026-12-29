@@ -32,16 +32,27 @@ export const telegramUserName = (): string | null => {
   return [u.first_name, u.last_name].filter(Boolean).join(' ')
 }
 
-/** Инициализация Mini App: развернуть на весь экран, задать цвета шапки/фона. */
-export function initTelegram(): void {
-  const wa = tg()
-  if (!wa) return
-  try {
-    wa.ready()
-    wa.expand()
-    wa.setHeaderColor?.('#0a0a0d')
-    wa.setBackgroundColor?.('#0a0a0d')
-  } catch {
-    /* вне Telegram — молча пропускаем */
-  }
+/* Скрипт Telegram грузим только внутри Telegram: обычному посетителю он не нужен. */
+const inTelegram = () =>
+  /tgWebApp/.test(location.hash + location.search) || 'TelegramWebviewProxy' in window || !!sessionStorage.getItem('__telegram__initParams')
+
+/** Разворачивает Mini App. Возвращает true, если сайт открыт внутри Telegram. */
+export function initTelegram(): Promise<boolean> {
+  if (!inTelegram()) return Promise.resolve(false)
+  return new Promise(done => {
+    const s = document.createElement('script')
+    s.src = 'https://telegram.org/js/telegram-web-app.js'
+    s.onerror = () => done(false)
+    s.onload = () => {
+      try {
+        const wa = tg()
+        wa?.ready()
+        wa?.expand()
+        wa?.setHeaderColor?.('#2b1a14')
+        wa?.setBackgroundColor?.('#d9d8d2')
+      } catch { /* старый клиент Telegram */ }
+      done(isTelegram())
+    }
+    document.head.append(s)
+  })
 }

@@ -1,3 +1,4 @@
+import { shownPrice } from '../money'
 /* ============ МОК-ДАННЫЕ ДЛЯ ДЕМОНСТРАЦИИ КЛИЕНТУ ============ */
 
 export type Category = 'original' | 'clone-swiss' | 'clone-mech' | 'aaaa' | 'aaa'
@@ -72,6 +73,7 @@ const rawProducts: ProductBase[] = [
 
 export const products: Product[] = rawProducts.map(p => ({
   ...p,
+  price: shownPrice(p.price),
   stock: START_STOCK[p.id] ?? 6,
   discount: 0,
 }))
@@ -216,13 +218,13 @@ export type Purchase = {
 
 export const myPurchases: Purchase[] = [
   {
-    id: 1, productId: 1, date: '14.08.2025', price: 850,
+    id: 1, productId: 1, date: '14.08.2025', price: shownPrice(850),
     serial: 'TS-2508-0341', ref: 'T120.607.11.041.02', warrantyUntil: '14.08.2027',
     nextService: '14.08.2026', daysToService: 43,
     history: [{ date: '14.08.2025', what: 'Покупка · выдан цифровой паспорт' }],
   },
   {
-    id: 2, productId: 3, date: '02.12.2024', price: 1300,
+    id: 2, productId: 3, date: '02.12.2024', price: shownPrice(1300),
     serial: 'FC-2412-0958', ref: 'FC-303NB5B6', warrantyUntil: '02.12.2026',
     nextService: '02.12.2025', daysToService: -212,
     history: [
@@ -268,7 +270,7 @@ export const passports: PassportInfo[] = [
 ]
 
 export const myNotifications = [
-  { id: 1, title: 'Пора на ТО ✦', body: 'Вашему Tissot Seastar 1000 (TS-2508-0341) через 43 дня исполнится год. Рекомендуем плановое обслуживание механизма — запишитесь на удобное время.', date: '02.07.2026, 09:00', kind: 'ТО' },
+  { id: 1, title: 'Пора на ТО', body: 'Вашему Tissot Seastar 1000 (TS-2508-0341) через 43 дня исполнится год. Рекомендуем плановое обслуживание механизма — запишитесь на удобное время.', date: '02.07.2026, 09:00', kind: 'ТО' },
   { id: 2, title: 'Персональная скидка −10%', body: 'Вы несколько раз смотрели Longines HydroConquest. Дарим скидку −10%, действует 48 часов. Промокод: AZIZ-LNG10.', date: '01.07.2026, 18:22', kind: 'Скидка' },
   { id: 3, title: 'Товар из wishlist в наличии', body: 'Omega Seamaster Diver 300M снова в бутике. Вы в списке первых — бронь действует 72 часа.', date: '29.06.2026, 12:10', kind: 'Wishlist' },
   { id: 4, title: 'Начислены баллы', body: '+124 балла за покупку. Ваш уровень: Gold. До Platinum осталось 2 760 баллов.', date: '14.08.2025, 15:47', kind: 'Баллы' },
@@ -276,7 +278,7 @@ export const myNotifications = [
 
 /* ============ ПОДАРОЧНЫЙ БОКС (доп. услуга при оформлении) ============ */
 export const GIFT_BOX = {
-  price: 25,
+  price: shownPrice(25),
   title: 'Подарочный бокс CHASI.UZ',
   desc: 'Премиальная коробка с ложементом, фирменная лента, открытка с рукописным пожеланием и пакет для переноски. Часы будут выглядеть презентабельно как подарок.',
 }
@@ -295,22 +297,22 @@ export type GiftSet = {
 
 export const giftSets: GiftSet[] = [
   {
-    id: 101, name: 'Набор «Джентльмен»', tagline: 'Классика для делового подарка', price: 60,
+    id: 101, name: 'Набор «Джентльмен»', tagline: 'Классика для делового подарка', price: shownPrice(60),
     items: ['Подарочный бокс с ложементом', 'Кожаный чехол для часов', 'Салфетка из микрофибры', 'Открытка с пожеланием'],
     dial: ['#2b2118', '#120d08'], accent: '#d4af6a', popular: true,
   },
   {
-    id: 102, name: 'Набор «Дайвер»', tagline: 'Для активных и спортивных', price: 75,
+    id: 102, name: 'Набор «Дайвер»', tagline: 'Для активных и спортивных', price: shownPrice(75),
     items: ['Влагозащищённый бокс', 'Запасной каучуковый ремешок', 'Инструмент для смены ремешка', 'Фирменная наклейка'],
     dial: ['#0e2a1e', '#05130c'], accent: '#7fc97f',
   },
   {
-    id: 103, name: 'Набор «Престиж»', tagline: 'Максимально презентабельно', price: 120,
+    id: 103, name: 'Набор «Престиж»', tagline: 'Максимально презентабельно', price: shownPrice(120),
     items: ['Премиальный бокс из эко-кожи', 'Шкатулка-подставка для часов', 'Средство для чистки', 'Сертификат подлинности в рамке', 'Открытка + лента'],
     dial: ['#16213a', '#090d18'], accent: '#6ab3d4', popular: true,
   },
   {
-    id: 104, name: 'Набор «Она»', tagline: 'Нежный подарок для неё', price: 70,
+    id: 104, name: 'Набор «Она»', tagline: 'Нежный подарок для неё', price: shownPrice(70),
     items: ['Подарочный бокс пастельных тонов', 'Мини-шкатулка для украшений', 'Открытка с пожеланием', 'Фирменная лента'],
     dial: ['#ece7dc', '#c4bca9'], accent: '#c98aa8',
   },

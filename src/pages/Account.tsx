@@ -1,3 +1,4 @@
+import { money } from '../money'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import QR from '../components/QR'
@@ -6,7 +7,7 @@ import ServiceBooking from '../components/ServiceBooking'
 import { myNotifications, myPurchases, products } from '../data/mock'
 import { useMyBookings } from '../store/bookings'
 import { useWishlist } from '../store/wishlist'
-import { useProducts } from '../store/products'
+import { useShopProducts } from '../store/products'
 import { toast } from '../toast'
 
 type Tab = 'watches' | 'wishlist' | 'requests' | 'notif'
@@ -16,7 +17,7 @@ export default function Account() {
   const myBookings = useMyBookings()
   const newReq = myBookings.filter(b => b.status === 'новая').length
   const { ids: wishIds, remove: wishRemove } = useWishlist()
-  const shopProducts = useProducts()
+  const shopProducts = useShopProducts()
   const wishItems = wishIds
     .map(id => shopProducts.find(p => p.id === id))
     .filter((p): p is NonNullable<typeof p> => !!p)
@@ -25,7 +26,7 @@ export default function Account() {
 
   const demoServiceReminder = () =>
     toast({
-      title: '⌚ Пора на ТО',
+      title: 'Пора на ТО',
       text: 'Азиз, вашему Tissot Seastar 1000 (сер. TS-2508-0341) через 43 дня исполнится год. Плановое обслуживание бесплатно по гарантии. Нажмите, чтобы выбрать время визита.',
     })
 
@@ -36,12 +37,12 @@ export default function Account() {
         <div className="acc-user">
           <div className="avatar">А</div>
           <div style={{ fontFamily: 'var(--serif)', fontSize: '1.15rem' }}>Азиз Каримов</div>
-          <div className="muted" style={{ fontSize: '.72rem', marginTop: 4 }}>+998 90 123 45 67</div>
+          <div className="muted" style={{ fontSize: '.875rem', marginTop: 4 }}>+998 90 123 45 67</div>
           <div style={{ marginTop: 12 }}>
             <span className="pill y">Gold · 1 240 баллов</span>
           </div>
-          <div className="muted" style={{ fontSize: '.66rem', marginTop: 10, lineHeight: 1.6 }}>До уровня Platinum: 2 760 баллов</div>
-          <Link to="/loyalty" style={{ fontSize: '.7rem', color: 'var(--gold2)', display: 'inline-block', marginTop: 10 }}>Как работают баллы →</Link>
+          <div className="muted" style={{ fontSize: '.875rem', marginTop: 10, lineHeight: 1.6 }}>До уровня Platinum: 2 760 баллов</div>
+          <Link to="/loyalty" style={{ fontSize: '.875rem', color: 'var(--gold2)', display: 'inline-block', marginTop: 10 }}>Как работают баллы →</Link>
         </div>
         <nav>
           <button className={tab === 'watches' ? 'on' : ''} onClick={() => setTab('watches')}>Мои часы · паспорта</button>
@@ -70,7 +71,7 @@ export default function Account() {
                     <div className="pass-num">{p.name}</div>
                     <div className="pass-rows" style={{ marginTop: 10 }}>
                       Референс: <b>{pu.ref}</b> · Серийный №: <b>{pu.serial}</b><br />
-                      Куплено: <b>{pu.date}</b> за <b>{pu.price.toLocaleString('ru-RU')} $</b><br />
+                      Куплено: <b>{pu.date}</b> за <b>{money(pu.price)}</b><br />
                       Гарантия до: <b>{pu.warrantyUntil}</b><br />
                       Следующее ТО: <b style={{ color: pu.daysToService > 0 && pu.daysToService < 60 ? 'var(--gold)' : undefined }}>
                         {pu.nextService}{pu.daysToService > 0 ? ` · через ${pu.daysToService} дн.` : ' · пройдено'}
@@ -78,27 +79,27 @@ export default function Account() {
                     </div>
                     <div style={{ marginTop: 14 }}>
                       {pu.history.map((h, i) => (
-                        <div key={i} className="muted" style={{ fontSize: '.72rem', lineHeight: 1.9 }}>◆ {h.date} — {h.what}</div>
+                        <div key={i} className="muted" style={{ fontSize: '.875rem', lineHeight: 1.9 }}>◆ {h.date} — {h.what}</div>
                       ))}
                     </div>
                     {pu.daysToService > 0 && pu.daysToService < 60 && (
                       <button className="btn btn-gold btn-sm" style={{ marginTop: 14 }}
-                        onClick={() => toast({ kind: 'gold', title: 'Запись подтверждена ✦', text: `${p.name}: ТО назначено. Напомним за день до визита в Telegram.` })}>
+                        onClick={() => toast({ kind: 'gold', title: 'Запись подтверждена ', text: `${p.name}: ТО назначено. Напомним за день до визита в Telegram.` })}>
                         Записаться на ТО
                       </button>
                     )}
                   </div>
                   <Link to={`/passport/${pu.serial}`} title="Открыть паспорт часов" style={{ textAlign: 'center', textDecoration: 'none' }}>
                     <QR seed={pu.serial} />
-                    <div style={{ fontSize: '.62rem', letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--gold)', marginTop: 8 }}>
+                    <div style={{ fontSize: '.875rem', color: 'var(--gold)', marginTop: 8 }}>
                       Открыть паспорт →
                     </div>
                   </Link>
                 </div>
               )
             })}
-            <div className="muted" style={{ fontSize: '.76rem', lineHeight: 1.7, fontWeight: 300 }}>
-              ✦ Цифровой паспорт подтверждает подлинность и историю часов. QR-код на паспорте сканируется в бутике — мастер сразу видит модель, гарантию и историю обслуживания.
+            <div className="muted" style={{ fontSize: '.875rem', lineHeight: 1.7, fontWeight: 400 }}>
+              Цифровой паспорт подтверждает подлинность и историю часов. QR-код на паспорте сканируется в бутике — мастер сразу видит модель, гарантию и историю обслуживания.
             </div>
             <div className="panel" style={{ marginTop: 26 }}>
               <ServiceBooking variant="card" />
@@ -120,9 +121,9 @@ export default function Account() {
                 <tbody>
                   {wishItems.map(p => (
                     <tr key={p.id}>
-                      <td>{p.name}<div className="muted" style={{ fontSize: '.7rem' }}>{p.brand} · ⌀{p.diameter}мм</div></td>
+                      <td>{p.name}<div className="muted" style={{ fontSize: '.875rem' }}>{p.brand} · ⌀{p.diameter}мм</div></td>
                       <td>{p.inStock ? <span className="pill g">в наличии</span> : <span className="pill r">под заказ</span>}</td>
-                      <td style={{ color: 'var(--gold2)' }}>{p.price.toLocaleString('ru-RU')} $</td>
+                      <td style={{ color: 'var(--gold2)' }}>{money(p.price)}</td>
                       <td>
                         <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                           <Link className="btn btn-ghost btn-sm" to={`/product/${p.id}`}>Открыть</Link>
@@ -153,7 +154,7 @@ export default function Account() {
                     <div className="req-top">
                       <div>
                         <b>{b.watch}</b>{b.year ? <span className="muted"> · {b.year}</span> : null}
-                        <div className="muted" style={{ fontSize: '.74rem', marginTop: 3 }}>Дата визита: {b.date.split('-').reverse().join('.')}</div>
+                        <div className="muted" style={{ fontSize: '.875rem', marginTop: 3 }}>Дата визита: {b.date.split('-').reverse().join('.')}</div>
                       </div>
                       {b.status === 'новая' && <span className="pill y">на рассмотрении</span>}
                       {b.status === 'подтверждена' && <span className="pill g">подтверждена ✓</span>}

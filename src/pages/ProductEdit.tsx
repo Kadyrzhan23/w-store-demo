@@ -1,3 +1,4 @@
+import { currency, money } from '../money'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import WatchVisual from '../components/WatchVisual'
 import { CATEGORY_LABEL, Category, DISCOUNT_OPTIONS, STYLE_LABEL, Style } from '../data/mock'
@@ -10,7 +11,6 @@ const STYLES = Object.keys(STYLE_LABEL) as Style[]
 const GENDERS = ['муж', 'жен', 'унисекс'] as const
 const MOVEMENTS = ['автоподзавод', 'кварц', 'механика'] as const
 const GLASSES = ['сапфировое', 'минеральное'] as const
-const money = (n: number) => n.toLocaleString('ru-RU') + ' $'
 
 export default function ProductEdit() {
   const { id } = useParams()
@@ -33,7 +33,7 @@ export default function ProductEdit() {
 
   const reset = () => {
     resetProduct(pid)
-    toast({ kind: 'gold', title: 'Сброшено ✦', text: `«${p.name}» возвращён к исходным данным из базы.` })
+    toast({ kind: 'gold', title: 'Сброшено ', text: `«${p.name}» возвращён к исходным данным из базы.` })
   }
 
   const tags = productTags(p)
@@ -48,7 +48,7 @@ export default function ProductEdit() {
         <div>
           <span className="sec-label">CRM · редактирование товара</span>
           <h2>{p.name}</h2>
-          <div className="muted" style={{ fontSize: '.8rem', marginTop: 4 }}>
+          <div className="muted" style={{ fontSize: '.875rem', marginTop: 4 }}>
             {hasOverride(pid) ? 'Есть изменения относительно базы' : 'Данные из базы'}
           </div>
         </div>
@@ -72,7 +72,7 @@ export default function ProductEdit() {
               <input className="search-inp" value={p.brand} onChange={e => set({ brand: e.target.value })} />
             </div>
             <div className="edit-field">
-              <label>Настоящая цена, $</label>
+              <label>Настоящая цена, {currency()}</label>
               <input className="search-inp" type="number" min={0} value={p.price} onChange={e => set({ price: num(e.target.value) })} />
             </div>
 
@@ -129,7 +129,7 @@ export default function ProductEdit() {
                 <span>{p.stock} шт.</span>
                 <button onClick={() => set({ stock: p.stock + 1 })}>+</button>
               </div>
-              <div className="muted" style={{ fontSize: '.68rem', marginTop: 6 }}>
+              <div className="muted" style={{ fontSize: '.875rem', marginTop: 6 }}>
                 статус: {p.stock === 0 ? 'под заказ' : p.stock <= 3 ? `в наличии · осталось ${p.stock}` : 'в наличии'}
               </div>
             </div>
@@ -163,7 +163,7 @@ export default function ProductEdit() {
               <div className="cat">{p.brand} · ⌀{p.diameter}мм</div>
               <div className="price" style={{ marginTop: 12 }}>
                 {p.discount > 0
-                  ? <><s className="muted" style={{ fontSize: '.85rem', marginRight: 8 }}>{money(p.price)}</s>{money(effectivePrice(p))}</>
+                  ? <><s className="muted" style={{ fontSize: '.875rem', marginRight: 8 }}>{money(p.price)}</s>{money(effectivePrice(p))}</>
                   : money(p.price)}
               </div>
             </div>
@@ -171,7 +171,7 @@ export default function ProductEdit() {
 
           <div className="panel">
             <h3 style={{ marginBottom: 6 }}>Теги (авто)</h3>
-            <div className="muted" style={{ fontSize: '.76rem', marginBottom: 14, fontWeight: 300 }}>
+            <div className="muted" style={{ fontSize: '.875rem', marginBottom: 14, fontWeight: 400 }}>
               Выводятся из полей выше. Клик ведёт в каталог с фильтром — так это увидит клиент.
             </div>
             <div className="tagrow">

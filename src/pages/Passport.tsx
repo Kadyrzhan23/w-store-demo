@@ -85,7 +85,7 @@ export default function Passport() {
             <text fontSize="10.5" letterSpacing="2.5" fill="var(--gold)">
               <textPath href="#circ">CHASI.UZ · AUTHENTICITY VERIFIED · TASHKENT ·</textPath>
             </text>
-            <text x="60" y="66" textAnchor="middle" fontSize="20" fill="var(--gold2)" fontFamily="Cormorant Garamond,serif">✦</text>
+            <text x="60" y="66" textAnchor="middle" fontSize="20" fill="var(--gold2)" fontFamily="var(--serif)">C</text>
           </svg>
         </div>
 
@@ -95,7 +95,7 @@ export default function Passport() {
           <div>
             <div className="ph-brand">{product.brand} · {CATEGORY_LABEL[product.category]}</div>
             <h1>{product.name}</h1>
-            <div className="muted" style={{ fontSize: '.82rem', marginTop: 10, fontWeight: 300 }}>
+            <div className="muted" style={{ fontSize: '.875rem', marginTop: 10, fontWeight: 400 }}>
               Владелец: <b style={{ color: 'var(--gold2)' }}>Азиз Каримов</b> · приобретено {purchase.date} в бутике CHASI.UZ
             </div>
           </div>
@@ -165,7 +165,7 @@ export default function Passport() {
               <div className="c-v">{freeLeft} из {pass.freeVisitsTotal}</div>
               <div className="c-t">бесплатных сервисных визита в первый год после покупки{pass.freeVisitsUsed > 0 ? ` · ${pass.freeVisitsUsed} использован` : ''}</div>
               <div className="c-s">
-                <button className="btn btn-gold btn-sm" onClick={() => toast({ kind: 'gold', title: 'Запись на сервис ✦', text: `${product.name}: визит записан. Напомним в Telegram за день. Бесплатных визитов останется: ${Math.max(0, freeLeft - 1)}.` })}>
+                <button className="btn btn-gold btn-sm" onClick={() => toast({ kind: 'gold', title: 'Запись на сервис', text: `${product.name}: визит записан. Напомним в Telegram за день. Бесплатных визитов останется: ${Math.max(0, freeLeft - 1)}.` })}>
                   Записаться
                 </button>
               </div>
@@ -186,7 +186,7 @@ export default function Passport() {
           <h3>Сервисная история</h3>
           <div className="sub">Каждый визит фиксируется в паспорте и повышает стоимость часов при перепродаже</div>
           {purchase.history.map((h, i) => (
-            <div key={i} style={{ padding: '10px 0', borderBottom: '1px solid var(--line2)', fontSize: '.85rem', fontWeight: 300 }}>
+            <div key={i} style={{ padding: '10px 0', borderBottom: '1px solid var(--line2)', fontSize: '.875rem', fontWeight: 400 }}>
               <span style={{ color: 'var(--gold)' }}>◆ {h.date}</span> — {h.what}
             </div>
           ))}
@@ -200,9 +200,9 @@ export default function Passport() {
             Проверить подлинность: chasi.uz/verify · Реестр № {pass.recordNo}<br />
             {pass.verifiedBy} · +998 90 903 00 04
           </div>
-          <div style={{ fontFamily: 'var(--serif)', color: 'var(--gold2)', fontSize: '1.05rem', letterSpacing: '.15em', textAlign: 'right' }}>
+          <div style={{ fontFamily: 'var(--serif)', color: 'var(--gold2)', fontSize: '1.05rem', textAlign: 'right' }}>
             — Сардор<br />
-            <span className="muted" style={{ fontSize: '.62rem', letterSpacing: '.2em' }}>ОСНОВАТЕЛЬ БУТИКА</span>
+            <span className="muted" style={{ fontSize: '.875rem' }}>ОСНОВАТЕЛЬ БУТИКА</span>
           </div>
         </div>
       </div>

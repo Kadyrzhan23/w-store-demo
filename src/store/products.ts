@@ -91,3 +91,9 @@ export function useProducts(): Product[] {
 export function useProduct(id: number): Product | undefined {
   return useProducts().find(p => p.id === id)
 }
+
+/* Витрина: только оригинальные часы. CRM работает с полным списком. */
+export function useShopProducts(): Product[] {
+  return useProducts().filter(p => p.category === 'original')
+}
+export const isShopProduct = (id: number) => baseProducts.some(p => p.id === id && p.category === 'original')

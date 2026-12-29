@@ -1,3 +1,4 @@
+import { money } from '../money'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { clients, Client, DISCOUNT_OPTIONS, DISCOUNT_PIN, giftSets, GIFT_BOX, interests, OnlineOrder, PAYMENT_LABEL, products, Sale, salesMock, serviceDue, views7d, dailyVisits } from '../data/mock'
@@ -11,7 +12,6 @@ type Tab = 'dash' | 'products' | 'weborders' | 'bookings' | 'neworder' | 'sales'
 type Prefill = { productId: number; clientId: number; orderId?: string }
 
 const DEMO_TODAY = '2026-07-03'
-const money = (n: number) => n.toLocaleString('ru-RU') + ' $'
 
 const prod = (id: number) => products.find(p => p.id === id)!
 const client = (id: number) => clients.find(c => c.id === id)!
@@ -61,7 +61,7 @@ function NewOrder({ onCreate, clientList, prefill, onProcessed }: {
   const checkPin = () => {
     if (pin === DISCOUNT_PIN) {
       setPinOk(true)
-      toast({ kind: 'gold', title: 'PIN подтверждён ✦', text: 'Скидка разблокирована. Каждое применение PIN фиксируется в журнале операций.' })
+      toast({ kind: 'gold', title: 'PIN подтверждён ', text: 'Скидка разблокирована. Каждое применение PIN фиксируется в журнале операций.' })
     } else {
       toast({ kind: 'gold', title: 'Неверный PIN', text: 'Скидку может провести только владелец или старший менеджер. Попытка записана в журнал.' })
       setPin('')
@@ -77,25 +77,25 @@ function NewOrder({ onCreate, clientList, prefill, onProcessed }: {
     })
     const c = clientList.find(x => x.id === +clientId)!
     toast({
-      title: 'Заказ оформлен ✦',
+      title: 'Заказ оформлен ',
       text: `${c.name.split(' ')[0]}, спасибо за покупку! ${p.name} — ${money(total)}${discount ? ` (скидка −${discount}%)` : ''}. Цифровой паспорт часов уже в вашем кабинете. — так клиент получит чек в Telegram.`,
     })
     if (prefill?.orderId) onProcessed(prefill.orderId)
     setClientId(''); setProductId(''); setDiscount(0); setPin(''); setPinOk(false)
   }
 
-  const lbl = { fontSize: '.68rem', letterSpacing: '.2em', textTransform: 'uppercase' as const, color: 'var(--gold)', display: 'block', marginBottom: 8 }
+  const lbl = { fontSize: '.875rem' as const, color: 'var(--gold)', display: 'block', marginBottom: 8 }
 
   return (
     <>
       <span className="sec-label">CRM · касса</span>
       <h2 style={{ marginBottom: 8 }}>Новый заказ</h2>
-      <p className="muted" style={{ fontSize: '.82rem', marginBottom: 26, fontWeight: 300 }}>
+      <p className="muted" style={{ fontSize: '.875rem', marginBottom: 26, fontWeight: 400 }}>
         Один заказ — одни часы. Выберите модель, прикрепите клиента; скидка проводится только после PIN-кода владельца.
       </p>
       {prefill?.orderId && (
         <div className="prefill-note">
-          ✦ Форма заполнена из заказа с сайта <b>{prefill.orderId}</b>. Проверьте данные и оформите продажу — заказ отметится как «оформлен».
+          Форма заполнена из заказа с сайта <b>{prefill.orderId}</b>. Проверьте данные и оформите продажу — заказ отметится как «оформлен».
         </div>
       )}
       <div className="panel" style={{ maxWidth: 640 }}>
@@ -119,11 +119,11 @@ function NewOrder({ onCreate, clientList, prefill, onProcessed }: {
           <label style={lbl}>3 · Скидка (по PIN-коду владельца)</label>
           {!pinOk ? (
             <div style={{ display: 'flex', gap: 10 }}>
-              <input className="search-inp" style={{ marginBottom: 0, maxWidth: 160, letterSpacing: '.4em', textAlign: 'center' }}
+              <input className="search-inp" style={{ marginBottom: 0, maxWidth: 160, textAlign: 'center' }}
                 type="password" inputMode="numeric" maxLength={4} placeholder="••••"
                 value={pin} onChange={e => setPin(e.target.value.replace(/\D/g, ''))} />
               <button className="btn btn-ghost btn-sm" style={{ alignSelf: 'center' }} onClick={checkPin} disabled={pin.length !== 4}>Подтвердить</button>
-              <span className="muted" style={{ fontSize: '.68rem', alignSelf: 'center' }}>демо-PIN: 2468</span>
+              <span className="muted" style={{ fontSize: '.875rem', alignSelf: 'center' }}>демо-PIN: 2468</span>
             </div>
           ) : (
             <div className="chips">
@@ -137,7 +137,7 @@ function NewOrder({ onCreate, clientList, prefill, onProcessed }: {
         </div>
         {p && (
           <div style={{ borderTop: '1px solid var(--line)', paddingTop: 18, marginBottom: 20, display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 8 }}>
-            <span className="muted" style={{ fontSize: '.8rem' }}>{p.name}{discount > 0 && <> · скидка −{discount}%</>}</span>
+            <span className="muted" style={{ fontSize: '.875rem' }}>{p.name}{discount > 0 && <> · скидка −{discount}%</>}</span>
             <span style={{ fontFamily: 'var(--serif)', fontSize: '1.9rem', color: 'var(--gold2)' }}>
               {discount > 0 && <s className="muted" style={{ fontSize: '1rem', marginRight: 12 }}>{money(p.price)}</s>}
               {money(total)}
@@ -183,7 +183,7 @@ function SalesReport({ sales, clientList }: { sales: Sale[]; clientList: Client[
         {mode === 'day'
           ? <input className="select" type="date" value={day} onChange={e => setDay(e.target.value)} />
           : <input className="select" type="month" value={month} onChange={e => setMonth(e.target.value)} />}
-        <span className="muted" style={{ fontSize: '.72rem' }}>история продаж: с 1 января 2026 — есть дни с 0, 1–2 и до 9 продаж</span>
+        <span className="muted" style={{ fontSize: '.875rem' }}>история продаж: с 1 января 2026 — есть дни с 0, 1–2 и до 9 продаж</span>
       </div>
 
       <div className="kpis">
@@ -247,7 +247,7 @@ function ProductsAdmin() {
     <>
       <span className="sec-label">CRM · склад</span>
       <h2 style={{ marginBottom: 8 }}>Продукты</h2>
-      <p className="muted" style={{ fontSize: '.82rem', marginBottom: 22, fontWeight: 300 }}>
+      <p className="muted" style={{ fontSize: '.875rem', marginBottom: 22, fontWeight: 400 }}>
         Все товары из базы магазина. Меняйте статус наличия, остаток и скидку — изменения сразу
         видны клиентам на сайте. Мало осталось: <b style={{ color: 'var(--gold2)' }}>{lowCount}</b> ·
         со скидкой: <b style={{ color: 'var(--gold2)' }}>{saleCount}</b>.
@@ -260,7 +260,7 @@ function ProductsAdmin() {
             <button key={f} className={`chip ${filter === f ? 'on' : ''}`} onClick={() => setFilter(f)}>{PFILTER_LABEL[f]}</button>
           ))}
         </div>
-        <span className="muted" style={{ fontSize: '.72rem' }}>найдено: {rows.length}</span>
+        <span className="muted" style={{ fontSize: '.875rem' }}>найдено: {rows.length}</span>
       </div>
 
       {rows.length === 0 ? (
@@ -271,10 +271,10 @@ function ProductsAdmin() {
             <div className="prow" key={p.id}>
               <div className="prow-name">
                 <b>{p.name}</b>
-                <div className="muted" style={{ fontSize: '.72rem' }}>{p.brand} · ⌀{p.diameter}мм</div>
+                <div className="muted" style={{ fontSize: '.875rem' }}>{p.brand} · ⌀{p.diameter}мм</div>
                 <div className="prow-price">
                   {p.discount > 0
-                    ? <><s className="muted" style={{ fontSize: '.8rem', marginRight: 8 }}>{money(p.price)}</s><b style={{ color: 'var(--gold2)' }}>{money(effectivePrice(p))}</b></>
+                    ? <><s className="muted" style={{ fontSize: '.875rem', marginRight: 8 }}>{money(p.price)}</s><b style={{ color: 'var(--gold2)' }}>{money(effectivePrice(p))}</b></>
                     : money(p.price)}
                 </div>
                 <button className="btn btn-ghost btn-sm" style={{ marginTop: 10 }} onClick={() => navigate(`/admin/product/${p.id}`)}>✎ Изменить</button>
@@ -288,7 +288,7 @@ function ProductsAdmin() {
                     : isLowStock(p)
                       ? <span className="pill y">осталось {p.stock}</span>
                       : <span className="pill g">в наличии</span>}
-                  <div className="muted" style={{ fontSize: '.66rem', marginTop: 6 }}>по остатку</div>
+                  <div className="muted" style={{ fontSize: '.875rem', marginTop: 6 }}>по остатку</div>
                 </div>
               </div>
 
@@ -329,7 +329,7 @@ function WebOrders({ orders, onProcess }: { orders: OnlineOrder[]; onProcess: (o
     <>
       <span className="sec-label">CRM · онлайн-канал</span>
       <h2 style={{ marginBottom: 8 }}>Заказы с сайта</h2>
-      <p className="muted" style={{ fontSize: '.82rem', marginBottom: 26, fontWeight: 300 }}>
+      <p className="muted" style={{ fontSize: '.875rem', marginBottom: 26, fontWeight: 400 }}>
         Заявки, оформленные клиентами на сайте. Нажмите «Оформить в кассе» — откроется форма нового заказа
         с уже заполненными клиентом и моделью. Осталось подтвердить и провести продажу.
       </p>
@@ -345,7 +345,7 @@ function WebOrders({ orders, onProcess }: { orders: OnlineOrder[]; onProcess: (o
                 <div className="weborder-top">
                   <div>
                     <b style={{ color: 'var(--gold2)', fontSize: '1.05rem' }}>Заказ {o.id}</b>
-                    <div className="muted" style={{ fontSize: '.72rem', marginTop: 4 }}>{fmt(o.createdAt)}</div>
+                    <div className="muted" style={{ fontSize: '.875rem', marginTop: 4 }}>{fmt(o.createdAt)}</div>
                   </div>
                   {o.status === 'новый'
                     ? <span className="pill y">новый</span>
@@ -356,17 +356,17 @@ function WebOrders({ orders, onProcess }: { orders: OnlineOrder[]; onProcess: (o
                   <div>
                     <div className="wo-label">Клиент</div>
                     <div>{o.customer.name}</div>
-                    <div className="muted" style={{ fontSize: '.76rem' }}>{o.customer.phone}</div>
-                    {o.customer.address && <div className="muted" style={{ fontSize: '.76rem' }}>{o.customer.address}</div>}
-                    {o.customer.comment && <div className="muted" style={{ fontSize: '.72rem', marginTop: 4 }}>💬 {o.customer.comment}</div>}
+                    <div className="muted" style={{ fontSize: '.875rem' }}>{o.customer.phone}</div>
+                    {o.customer.address && <div className="muted" style={{ fontSize: '.875rem' }}>{o.customer.address}</div>}
+                    {o.customer.comment && <div className="muted" style={{ fontSize: '.875rem', marginTop: 4 }}>💬 {o.customer.comment}</div>}
                   </div>
                   <div>
                     <div className="wo-label">Состав</div>
                     {o.items.map(i => (
                       <div key={i.productId}>{prod(i.productId).brand} {prod(i.productId).name} × {i.qty}</div>
                     ))}
-                    {o.giftBox && <div className="muted" style={{ fontSize: '.78rem' }}>+ {GIFT_BOX.title}</div>}
-                    {gs && <div className="muted" style={{ fontSize: '.78rem' }}>+ Набор «{gs.name}»</div>}
+                    {o.giftBox && <div className="muted" style={{ fontSize: '.875rem' }}>+ {GIFT_BOX.title}</div>}
+                    {gs && <div className="muted" style={{ fontSize: '.875rem' }}>+ Набор «{gs.name}»</div>}
                   </div>
                   <div>
                     <div className="wo-label">Оплата</div>
@@ -379,7 +379,7 @@ function WebOrders({ orders, onProcess }: { orders: OnlineOrder[]; onProcess: (o
                 <div className="weborder-foot">
                   {o.status === 'новый'
                     ? <button className="btn btn-gold btn-sm" onClick={() => onProcess(o)}>Оформить в кассе →</button>
-                    : <span className="muted" style={{ fontSize: '.76rem' }}>Проведён через кассу</span>}
+                    : <span className="muted" style={{ fontSize: '.875rem' }}>Проведён через кассу</span>}
                 </div>
               </div>
             )
@@ -424,7 +424,7 @@ function ServiceBookings() {
 
   const confirm = (b: typeof bookings[number]) => {
     setBookingStatus(b.id, 'подтверждена')
-    toast({ title: 'Запись подтверждена ✦', text: `${b.name.split(' ')[0]}, ждём вас ${b.date.split('-').reverse().join('.')} на ТО «${b.watch}». — так уведомление придёт клиенту.` })
+    toast({ title: 'Запись подтверждена ', text: `${b.name.split(' ')[0]}, ждём вас ${b.date.split('-').reverse().join('.')} на ТО «${b.watch}». — так уведомление придёт клиенту.` })
   }
 
   const doReject = () => {
@@ -439,7 +439,7 @@ function ServiceBookings() {
     <>
       <span className="sec-label">CRM · сервис</span>
       <h2 style={{ marginBottom: 8 }}>Записи на ТО</h2>
-      <p className="muted" style={{ fontSize: '.82rem', marginBottom: 24, fontWeight: 300 }}>
+      <p className="muted" style={{ fontSize: '.875rem', marginBottom: 24, fontWeight: 400 }}>
         Заявки клиентов на обслуживание с сайта и из кабинета. Новых заявок: <b style={{ color: 'var(--gold2)' }}>{newCount}</b>.
       </p>
 
@@ -494,11 +494,11 @@ function ServiceBookings() {
             {list.map(b => (
               <tr key={b.id} style={b.status === 'новая' ? { background: 'rgba(212,175,106,.04)' } : undefined}>
                 <td className="muted">{b.date.split('-').reverse().join('.')}</td>
-                <td>{b.name}<div className="muted" style={{ fontSize: '.7rem' }}>{b.phone}</div></td>
-                <td>{b.watch}<div className="muted" style={{ fontSize: '.7rem' }}>{b.year || '—'}</div></td>
+                <td>{b.name}<div className="muted" style={{ fontSize: '.875rem' }}>{b.phone}</div></td>
+                <td>{b.watch}<div className="muted" style={{ fontSize: '.875rem' }}>{b.year || '—'}</div></td>
                 <td>
                   <span className={`pill ${statusPill(b.status)}`}>{b.status}</span>
-                  {b.status === 'отказано' && b.rejectReason && <div className="muted" style={{ fontSize: '.68rem', marginTop: 4 }}>{b.rejectReason}</div>}
+                  {b.status === 'отказано' && b.rejectReason && <div className="muted" style={{ fontSize: '.875rem', marginTop: 4 }}>{b.rejectReason}</div>}
                 </td>
                 <td>
                   {b.status === 'новая'
@@ -506,7 +506,7 @@ function ServiceBookings() {
                         <button className="btn btn-gold btn-sm" onClick={() => confirm(b)}>Подтвердить</button>
                         <button className="reject-btn" title="Отказать" onClick={() => { setRejectId(b.id); setReason('') }}>✕</button>
                       </div>
-                    : <span className="muted" style={{ fontSize: '.72rem' }}>—</span>}
+                    : <span className="muted" style={{ fontSize: '.875rem' }}>—</span>}
                 </td>
               </tr>
             ))}
@@ -520,7 +520,7 @@ function ServiceBookings() {
           <div className="reject-modal" onClick={e => e.stopPropagation()}>
             <span className="sec-label">Отказ в записи</span>
             <h3 style={{ marginBottom: 6 }}>Причина отказа</h3>
-            <p className="muted" style={{ fontSize: '.8rem', fontWeight: 300, marginBottom: 16 }}>Клиент получит уведомление с указанной причиной.</p>
+            <p className="muted" style={{ fontSize: '.875rem', fontWeight: 400, marginBottom: 16 }}>Клиент получит уведомление с указанной причиной.</p>
             <div className="chips" style={{ marginBottom: 12 }}>
               {REJECT_REASONS.map(r => (
                 <button key={r} className={`chip ${reason === r ? 'on' : ''}`} onClick={() => setReason(r)}>{r}</button>
@@ -569,7 +569,7 @@ export default function Admin() {
     const it = interests[idx]
     setSentDiscount(s => [...s, idx])
     toast({
-      title: 'Персональная скидка −10% ✦',
+      title: 'Персональная скидка −10% ',
       text: `${client(it.clientId).name.split(' ')[0]}, вы ${it.views} раз смотрели «${prod(it.productId).name}». Дарим −10%, действует 48 ч. — так сообщение увидит клиент в Telegram.`,
     })
   }
@@ -578,7 +578,7 @@ export default function Admin() {
     const s = serviceDue.find(x => x.id === id)!
     setReminded(r => [...r, id])
     toast({
-      title: '⌚ Пора на ТО',
+      title: 'Пора на ТО',
       text: `${client(s.clientId).name.split(' ')[0]}, вашему ${s.model} (${s.serial}) скоро год — плановое обслуживание по гарантии бесплатно. Выберите время визита. — так уведомление придёт клиенту.`,
     })
   }
@@ -597,7 +597,7 @@ export default function Admin() {
         <button className={tab === 'neworder' ? 'on' : ''} onClick={() => setTab('neworder')}>＋ Новый заказ</button>
         <button className={tab === 'sales' ? 'on' : ''} onClick={() => setTab('sales')}>▤ Продажи</button>
         <button className={tab === 'interest' ? 'on' : ''} onClick={() => setTab('interest')}>♦ Интересы клиентов</button>
-        <button className={tab === 'service' ? 'on' : ''} onClick={() => setTab('service')}>⌚ Скоро ТО</button>
+        <button className={tab === 'service' ? 'on' : ''} onClick={() => setTab('service')}>Скоро ТО</button>
         <button className={tab === 'clients' ? 'on' : ''} onClick={() => setTab('clients')}>◉ Клиенты</button>
       </aside>
 
@@ -650,7 +650,7 @@ export default function Admin() {
           <>
             <span className="sec-label">CRM · триггерный маркетинг</span>
             <h2 style={{ marginBottom: 8 }}>Интересы клиентов</h2>
-            <p className="muted" style={{ fontSize: '.82rem', marginBottom: 26, fontWeight: 300 }}>
+            <p className="muted" style={{ fontSize: '.875rem', marginBottom: 26, fontWeight: 400 }}>
               Клиенты, которые смотрели один товар 3+ раза. Одна кнопка — и клиент получает персональную скидку в Telegram.
             </p>
             <table className="tbl">
@@ -660,7 +660,7 @@ export default function Admin() {
                   const done = it.discountSent || sentDiscount.includes(i)
                   return (
                     <tr key={i}>
-                      <td>{client(it.clientId).name}<div className="muted" style={{ fontSize: '.7rem' }}>{client(it.clientId).phone}</div></td>
+                      <td>{client(it.clientId).name}<div className="muted" style={{ fontSize: '.875rem' }}>{client(it.clientId).phone}</div></td>
                       <td>{prod(it.productId).name}</td>
                       <td><span className="pill y">{it.views} раз</span></td>
                       <td className="muted">{it.lastSeen}</td>
@@ -681,7 +681,7 @@ export default function Admin() {
           <>
             <span className="sec-label">CRM · возврат клиентов</span>
             <h2 style={{ marginBottom: 8 }}>Приближается ТО</h2>
-            <p className="muted" style={{ fontSize: '.82rem', marginBottom: 26, fontWeight: 300 }}>
+            <p className="muted" style={{ fontSize: '.875rem', marginBottom: 26, fontWeight: 400 }}>
               Клиенты, чьим часам скоро год. Напоминание возвращает клиента в бутик — а вернувшийся клиент часто уходит с новой покупкой.
             </p>
             <table className="tbl">
@@ -691,8 +691,8 @@ export default function Admin() {
                   const done = s.reminded || reminded.includes(s.id)
                   return (
                     <tr key={s.id}>
-                      <td>{client(s.clientId).name}<div className="muted" style={{ fontSize: '.7rem' }}>{client(s.clientId).phone}</div></td>
-                      <td>{s.model}<div className="muted" style={{ fontSize: '.7rem' }}>{s.serial}</div></td>
+                      <td>{client(s.clientId).name}<div className="muted" style={{ fontSize: '.875rem' }}>{client(s.clientId).phone}</div></td>
+                      <td>{s.model}<div className="muted" style={{ fontSize: '.875rem' }}>{s.serial}</div></td>
                       <td className="muted">{s.purchased}</td>
                       <td><span className={`pill ${s.daysLeft < 30 ? 'r' : 'y'}`}>{s.due} · через {s.daysLeft} дн.</span></td>
                       <td>
@@ -717,7 +717,7 @@ export default function Admin() {
               <tbody>
                 {clients.map(c => (
                   <tr key={c.id}>
-                    <td>{c.name}<div className="muted" style={{ fontSize: '.7rem' }}>{c.phone}</div></td>
+                    <td>{c.name}<div className="muted" style={{ fontSize: '.875rem' }}>{c.phone}</div></td>
                     <td>
                       <span className={`pill ${c.level === 'Platinum' ? 'b' : c.level === 'Gold' ? 'y' : 'g'}`}>{c.level}</span>
                     </td>

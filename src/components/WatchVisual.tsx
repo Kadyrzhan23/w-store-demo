@@ -1,42 +1,38 @@
-import { useState } from 'react'
-import WatchSVG from './WatchSVG'
 import { Product } from '../data/mock'
-import { useTheme } from '../App'
+import photos from '../data/photos.json'
+import { useI18n } from '../i18n/engine'
 
-/**
- * Визуал товара, зависящий от дизайн-версии:
- * V1 (noir) — SVG-графика; V2/V3 (ivory/emerald) — реальные фото (Unsplash).
- * Если фото не загрузилось — автоматический откат на SVG.
- */
-const POOL = [
-  'photo-1523170335258-f5ed11844a49',
-  'photo-1547996160-81dfa63595aa',
-  'photo-1524805444758-089113d48a6d',
-  'photo-1522312346375-d1a52e2b99b3',
-  'photo-1594534475808-b18fc33b045e',
-  'photo-1622434641406-a158123450f9',
-  'photo-1587836374828-4dbafa94cf0e',
-  'photo-1526045431048-f857369baa09',
-  'photo-1539874754764-5a96559165b0',
-  'photo-1434056886845-dac89ffe9b56',
-]
+/* Фото часов. Файлы готовит `npm run photos` (см. photos-source/README.md).
+   Пока снимка нет, показываем размер корпуса, а не чужое фото или рисунок. */
+const MAP = photos as Record<string, { widths: number[] }[]>
+export const photoCount = (id: number) => MAP[id]?.length ?? 0
+export const photoSrc = (id: number, n: number, w: number) => `./photos/${id}-${n + 1}-${w}.jpg`
 
-export const photoUrl = (id: number, w = 800) =>
-  `https://images.unsplash.com/${POOL[id % POOL.length]}?auto=format&fit=crop&w=${w}&q=80`
+type Props = { product: Product; n?: number; sizes?: string; eager?: boolean; className?: string }
 
-export default function WatchVisual({ product, live = false, className }: { product: Product; live?: boolean; className?: string }) {
-  const { theme } = useTheme()
-  const [err, setErr] = useState(false)
-  if (theme === 'noir' || err) {
-    return <WatchSVG dial={product.dial} accent={product.accent} live={live} brand={product.brand.toUpperCase().slice(0, 14)} className={className} />
+export default function WatchVisual({ product, n = 0, sizes = '(max-width: 700px) 100vw, 33vw', eager = false, className = '' }: Props) {
+  const { t } = useI18n()
+  const shot = MAP[product.id]?.[n]
+  if (!shot) {
+    return (
+      <span className={`shot shot-empty ${className}`}>
+        <b>{product.diameter.toLocaleString('ru-RU')}</b>
+        <small>{t('units.mm')}</small>
+        <i>{t('site.noPhoto')}</i>
+      </span>
+    )
   }
+  const big = shot.widths[shot.widths.length - 1]
   return (
     <img
-      className={`wimg ${className ?? ''}`}
-      src={photoUrl(product.id)}
+      className={`shot ${className}`}
+      src={photoSrc(product.id, n, big)}
+      srcSet={shot.widths.map(w => `${photoSrc(product.id, n, w)} ${w}w`).join(', ')}
+      sizes={sizes}
+      width={600} height={800}
       alt={product.name}
-      loading="lazy"
-      onError={() => setErr(true)}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
     />
   )
 }
