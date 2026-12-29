@@ -56,6 +56,7 @@ export default function CaseHero({ watches }: { watches: Product[] }) {
       <div className="case-stage">
         <div className="lid">
           <div className="lid-in">
+            <div className="lid-text">
             <h1>{t('site.h1')}</h1>
             <p>{t(DEMO_PRICE === null ? 'site.lead' : 'site.leadDemo')}</p>
             <div className="lid-cta">
@@ -63,6 +64,8 @@ export default function CaseHero({ watches }: { watches: Product[] }) {
               <a href={tgLink(t('site.hello'))} target="_blank" rel="noreferrer" className="btn btn-line">{t('site.askTg')}</a>
             </div>
             {live && <span className="lid-hint">{t('site.hint')}</span>}
+            </div>
+            <div className="lid-photo"><WatchVisual product={watches[0]} eager sizes="(max-width: 760px) 100vw, 36vw" /></div>
           </div>
         </div>
         <div className="tray" onFocus={openOnFocus}>

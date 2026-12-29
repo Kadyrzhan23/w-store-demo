@@ -23,7 +23,7 @@ export default function Home() {
     <>
       <CaseHero watches={shop.slice(0, 8)} />
 
-      <section className="band linen">
+      <section className="band">
         <div className="head">
           <h2>{t('site.pickTitle')}</h2>
           <Link to="/catalog" className="more">{t('site.all', { n: shop.length })}</Link>
@@ -31,7 +31,7 @@ export default function Home() {
         <div className="watches">{featured.map(p => <WatchCard key={p.id} p={p} />)}</div>
       </section>
 
-      <section className="band walnut closeup">
+      <section className="band closeup">
         <div className="closeup-photo"><WatchVisual product={one} n={photoCount(one.id) > 1 ? 1 : 0} sizes="(max-width: 900px) 100vw, 40vw" /></div>
         <div>
           <h2>{one.name}</h2>
@@ -48,7 +48,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band white">
+      <section className="band">
         <h2>{t('site.afterTitle')}</h2>
         <div className="after">
           <div><h3>{t('home.svc1t')}</h3><p>{t('home.svc1d')}</p></div>
@@ -57,14 +57,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band linen"><ServiceBooking /></section>
+      <section className="band"><ServiceBooking /></section>
 
-      <section className="band walnut founder">
+      <section className="band founder">
         <blockquote>{t('home.founderQuote')}</blockquote>
         <div><p>{t('home.founderText')}</p><p className="sign">{t('site.founderSign')}</p></div>
       </section>
 
-      <section className="band linen visit">
+      <section className="band visit">
         <h2>{t('site.visitTitle')}</h2>
         <div>
           <p>{t('footer.addr1')}<br />{t('footer.addr2')}<br />{t('footer.hours')}</p>

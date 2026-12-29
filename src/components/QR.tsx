@@ -10,8 +10,8 @@ export default function QR({ seed, size = 96 }: { seed: string; size?: number })
     return out
   }, [seed])
   return (
-    <svg viewBox="0 0 110 110" style={{ width: size, background: '#eae7e0', padding: 6 }}>
-      {cells.map((on, i) => on && <rect key={i} x={(i % 11) * 10} y={Math.floor(i / 11) * 10} width="9" height="9" fill="#0a0a0d" />)}
+    <svg viewBox="0 0 110 110" style={{ width: size, background: '#fff', padding: 6 }}>
+      {cells.map((on, i) => on && <rect key={i} x={(i % 11) * 10} y={Math.floor(i / 11) * 10} width="9" height="9" fill="#0e1a30" />)}
     </svg>
   )
 }

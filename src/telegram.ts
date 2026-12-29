@@ -48,8 +48,8 @@ export function initTelegram(): Promise<boolean> {
         const wa = tg()
         wa?.ready()
         wa?.expand()
-        wa?.setHeaderColor?.('#2b1a14')
-        wa?.setBackgroundColor?.('#d9d8d2')
+        wa?.setHeaderColor?.('#ffffff')
+        wa?.setBackgroundColor?.('#ffffff')
       } catch { /* старый клиент Telegram */ }
       done(isTelegram())
     }

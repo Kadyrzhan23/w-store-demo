@@ -6,14 +6,14 @@ export default function Loyalty() {
   const tr = useLoyaltyText()
   return (
     <>
-      <section className="band linen">
+      <section className="band">
         <h1 className="big">{tr('Баллы CHASI.UZ')}</h1>
         <p className="lead">{tr('Копите баллы с каждой покупки и меняйте их на сервис, аксессуары и подарочные наборы.')}</p>
         <p className="lead">{tr('Курс: 100 баллов = $1. За каждый $1 покупки начисляем 3 балла.')} {tr('Баллы начисляются только с покупок по полной цене, без скидки.')}</p>
         <Link className="btn btn-gold" to="/catalog">{tr('В каталог')}</Link>
       </section>
 
-      <section className="band white">
+      <section className="band">
         <h2>{tr('За что начисляются баллы')}</h2>
         <dl className="rows">
           {EARN_RULES.map(r => (
@@ -22,7 +22,7 @@ export default function Loyalty() {
         </dl>
       </section>
 
-      <section className="band linen">
+      <section className="band">
         <h2>{tr('На что можно обменять баллы')}</h2>
         <p className="lead">{tr('Баллами оплачиваются услуги и аксессуары, но не сами часы.')}</p>
         <dl className="rows">
@@ -32,7 +32,7 @@ export default function Loyalty() {
         </dl>
       </section>
 
-      <section className="band walnut">
+      <section className="band">
         <div className="after tiers">
           {TIERS.map(tier => (
             <div key={tier.id}>
@@ -44,7 +44,7 @@ export default function Loyalty() {
         </div>
       </section>
 
-      <section className="band linen visit">
+      <section className="band visit">
         <div>
           <h2>{tr('Бесплатное ТО по гарантии')}</h2>
           <p className="lead">{tr('Это отдельный бонус покупки, не за баллы. Зависит от срока гарантии на ваши часы.')}</p>

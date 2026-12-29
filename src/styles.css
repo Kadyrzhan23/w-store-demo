@@ -70,7 +70,7 @@ h3{font-family:var(--serif);font-weight:500}
 @keyframes fadeIn{from{opacity:0}}
 .modal{border-radius:var(--rad);overflow:hidden;background:var(--bg2);border:1px solid var(--line);max-width:880px;width:100%;max-height:88vh;overflow-y:auto;display:grid;grid-template-columns:1fr 1.1fr;animation:slideUp .45s cubic-bezier(.16,1,.3,1)}
 @keyframes slideUp{from{transform:translateY(50px);opacity:0}}
-.modal .m-left{background:radial-gradient(circle at 40% 35%,rgba(43,26,20,.08),transparent 65%);display:flex;align-items:center;justify-content:center;padding:44px}
+.modal .m-left{background:#fff;display:flex;align-items:center;justify-content:center;padding:44px}
 .modal .m-left svg{width:min(32vw,300px)}
 .modal .m-right{padding:44px 40px}
 .m-close{position:absolute;top:18px;right:22px;background:none;border:none;color:var(--muted);font-size:1.6rem;cursor:pointer;transition:.3s}
@@ -84,19 +84,19 @@ h3{font-family:var(--serif);font-weight:500}
 .tbl{width:100%;border-collapse:collapse;font-size:.875rem}
 .tbl th{text-align:left;font-size:.875rem;color:var(--gold);padding:12px 14px;border-bottom:1px solid var(--line)}
 .tbl td{padding:13px 14px;border-bottom:1px solid var(--line2);font-weight:400;vertical-align:middle}
-.tbl tr:hover td{background:rgba(43,26,20,.03)}
+.tbl tr:hover td{background:rgba(14,26,48,.03)}
 .pill{display:inline-block;padding:4px 12px;border-radius:0;font-size:.875rem;}
 .pill.g{background:rgba(47,107,63,.12);color:var(--green)}
 .pill.r{background:rgba(138,75,16,.12);color:var(--red)}
 .pill.b{background:rgba(60,79,92,.12);color:var(--blue)}
-.pill.y{background:rgba(43,26,20,.14);color:var(--gold2)}
+.pill.y{background:rgba(14,26,48,.14);color:var(--gold2)}
 
 /* ---------- admin ---------- */
 .admin{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 76px - 0px)}
 .admin-side{border-right:1px solid var(--line);padding:34px 0;background:var(--bg2)}
 .admin-side button{display:block;width:100%;text-align:left;background:none;border:none;border-left:2px solid transparent;color:var(--muted);padding:13px 28px;font-size:.875rem;cursor:pointer;transition:.3s}
 .admin-side button:hover{color:var(--text)}
-.admin-side button.on{color:var(--gold2);border-color:var(--gold);background:rgba(43,26,20,.05)}
+.admin-side button.on{color:var(--gold2);border-color:var(--gold);background:rgba(14,26,48,.05)}
 .admin-main{padding:38px 3vw;overflow-x:auto}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:34px}
 .kpi{border-radius:var(--rad);border:1px solid var(--line);padding:22px;background:var(--panel)}
@@ -119,7 +119,7 @@ h3{font-family:var(--serif);font-weight:500}
 .avatar{width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--ongold);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.5rem;margin:0 auto 12px}
 .acc-side nav button{display:block;width:100%;text-align:left;background:none;border:none;border-left:2px solid transparent;color:var(--muted);padding:12px 18px;font-size:.875rem;cursor:pointer;transition:.3s}
 .acc-side nav button:hover{color:var(--text)}
-.acc-side nav button.on{color:var(--gold2);border-color:var(--gold);background:rgba(43,26,20,.05)}
+.acc-side nav button.on{color:var(--gold2);border-color:var(--gold);background:rgba(14,26,48,.05)}
 .passport{border-radius:var(--rad);border:1px solid var(--line);background:var(--panel);padding:28px;display:grid;grid-template-columns:110px 1fr 110px;gap:24px;align-items:center;margin-bottom:18px;position:relative;overflow:hidden}
 .passport::before{content:none;position:absolute;top:10px;right:14px;font-size:.875rem;color:var(--muted)}
 .passport svg.watch{width:100px}
@@ -127,7 +127,7 @@ h3{font-family:var(--serif);font-weight:500}
 .pass-rows{font-size:.875rem;font-weight:400;line-height:2;color:var(--muted)}
 .pass-rows b{color:var(--text);font-weight:500}
 .upload-zone{border-radius:var(--rad);border:2px dashed var(--line);padding:44px;text-align:center;cursor:pointer;transition:.3s;color:var(--muted)}
-.upload-zone:hover{border-color:var(--gold);color:var(--gold2);background:rgba(43,26,20,.03)}
+.upload-zone:hover{border-color:var(--gold);color:var(--gold2);background:rgba(14,26,48,.03)}
 .upload-prev{max-width:220px;border:1px solid var(--line);margin-top:16px}
 .notif{border-radius:var(--rad);border:1px solid var(--line2);border-left:3px solid var(--gold);background:var(--panel);padding:18px 22px;margin-bottom:12px}
 .notif .n-t{color:var(--gold2);font-size:.9rem;margin-bottom:4px}
@@ -140,9 +140,7 @@ h3{font-family:var(--serif);font-weight:500}
 .pass-top a{color:var(--muted);text-decoration:none;font-size:.875rem;transition:.3s}
 .pass-top a:hover{color:var(--gold2)}
 .scan-hint{font-size:.875rem;color:var(--blue);border:1px solid rgba(60,79,92,.3);padding:6px 14px;border-radius:0}
-.cert{border-radius:var(--rad);border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:6px;background:
-  radial-gradient(ellipse at 20% 0%,rgba(43,26,20,.07),transparent 50%),
-  radial-gradient(ellipse at 90% 100%,rgba(43,26,20,.05),transparent 45%),var(--bg2);
+.cert{border-radius:var(--rad);border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:6px;background:var(--bg2);
   padding:clamp(24px,5vw,56px);position:relative;overflow:hidden}
 .cert-head{text-align:center;border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:32px}
 .cert-head .crest{font-family:var(--serif);color:var(--gold2);font-size:1.3rem}
@@ -179,7 +177,7 @@ h3{font-family:var(--serif);font-weight:500}
 .check-list div{break-inside:avoid;padding:9px 0;border-bottom:1px solid var(--line2);font-size:.875rem;font-weight:400;color:var(--text)}
 .check-list div::before{content:'';color:var(--gold)}
 .coupons{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.coupon{border-radius:var(--rad);border:1px dashed var(--gold);padding:20px;text-align:center;background:rgba(43,26,20,.04);position:relative}
+.coupon{border-radius:var(--rad);border:1px dashed var(--gold);padding:20px;text-align:center;background:rgba(14,26,48,.04);position:relative}
 .coupon .c-v{font-family:var(--serif);font-size:1.7rem;color:var(--gold2)}
 .coupon .c-t{font-size:.875rem;color:var(--muted);margin-top:6px;line-height:1.6;font-weight:400}
 .coupon .c-s{margin-top:10px}
@@ -201,7 +199,7 @@ h3{font-family:var(--serif);font-weight:500}
 .toast.show{transform:none}
 .toast.gold{background:var(--panel);border-color:var(--gold)}
 .toast .t-head{display:flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(60,79,92,.1);font-size:.875rem;color:var(--blue)}
-.toast.gold .t-head{background:rgba(43,26,20,.1);color:var(--gold)}
+.toast.gold .t-head{background:rgba(14,26,48,.1);color:var(--gold)}
 .toast .t-body{padding:14px 16px 16px}
 .toast .t-title{font-size:.92rem;margin-bottom:6px;color:var(--text)}
 .toast .t-text{color:var(--muted);font-size:.875rem;line-height:1.6;font-weight:400}
@@ -283,7 +281,7 @@ footer{border-top:1px solid var(--line);padding:56px 4vw 26px;background:var(--b
 .crumbs span{margin:0 8px;opacity:.5}
 .crumbs b{color:var(--gold2);font-weight:500}
 .product{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;padding:24px 4vw 70px;align-items:start}
-.product-media{position:sticky;top:calc(96px + 0px);border-radius:var(--rad);background:radial-gradient(circle at 45% 35%,rgba(43,26,20,.09),transparent 62%);border:1px solid var(--line2);padding:44px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.product-media{position:sticky;top:calc(96px + 0px);border-radius:var(--rad);background:#fff;border:1px solid var(--line2);padding:44px;display:flex;flex-direction:column;align-items:center;gap:22px}
 .product-media svg{width:min(30vw,320px)}
 .product-media .wimg{width:min(30vw,320px);aspect-ratio:3/4}
 .product-tags{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -322,12 +320,12 @@ footer{border-top:1px solid var(--line);padding:56px 4vw 26px;background:var(--b
 .opt-head{display:flex;align-items:center;gap:12px;font-size:.92rem;cursor:pointer}
 .opt-head input{accent-color:var(--gold);width:16px;height:16px;cursor:pointer;flex-shrink:0}
 .opt-desc{font-size:.875rem;line-height:1.6;font-weight:400;margin-top:8px;padding-left:28px}
-.giftset-chosen{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:12px;padding:12px 16px;border:1px dashed var(--gold);border-radius:var(--rad);background:rgba(43,26,20,.05)}
+.giftset-chosen{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:12px;padding:12px 16px;border:1px dashed var(--gold);border-radius:var(--rad);background:rgba(14,26,48,.05)}
 .cart-side{display:flex;flex-direction:column;gap:18px;position:sticky;top:calc(96px + 0px)}
 .pay-opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line2);border-radius:var(--rad);cursor:pointer;margin-bottom:10px;transition:.25s}
 .pay-opt:last-child{margin-bottom:0}
 .pay-opt:hover{border-color:var(--soft)}
-.pay-opt.on{border-color:var(--gold);background:rgba(43,26,20,.05)}
+.pay-opt.on{border-color:var(--gold);background:rgba(14,26,48,.05)}
 .pay-opt input{accent-color:var(--gold);width:16px;height:16px}
 .pay-opt .pay-hint{margin-left:auto;font-size:.875rem}
 .summary .sum-row{display:flex;justify-content:space-between;font-size:.875rem;padding:8px 0;font-weight:400;color:var(--text)}
@@ -336,7 +334,7 @@ footer{border-top:1px solid var(--line);padding:56px 4vw 26px;background:var(--b
 
 /* — CRM: бейдж вкладки + заказы с сайта — */
 .side-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:0;background:var(--gold);color:var(--ongold);font-size:.875rem;font-weight:700;line-height:1}
-.prefill-note{border:1px solid var(--gold);background:rgba(43,26,20,.07);border-radius:var(--rad);padding:14px 18px;font-size:.875rem;font-weight:400;line-height:1.6;margin-bottom:22px;color:var(--text)}
+.prefill-note{border:1px solid var(--gold);background:rgba(14,26,48,.07);border-radius:var(--rad);padding:14px 18px;font-size:.875rem;font-weight:400;line-height:1.6;margin-bottom:22px;color:var(--text)}
 .weborders{display:flex;flex-direction:column;gap:16px}
 .weborder{margin-bottom:0;transition:.3s}
 .weborder.is-new{border-color:var(--gold)}
@@ -406,14 +404,14 @@ footer{border-top:1px solid var(--line);padding:56px 4vw 26px;background:var(--b
 
 /* активные фильтры над списком каталога */
 .active-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:22px;padding:14px 16px;border:1px solid var(--line2);border-radius:var(--rad);background:var(--panel)}
-.afchip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gold);background:rgba(43,26,20,.08);color:var(--gold2);padding:6px 12px;border-radius:0;font-size:.875rem;cursor:pointer;transition:.2s}
+.afchip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gold);background:rgba(14,26,48,.08);color:var(--gold2);padding:6px 12px;border-radius:0;font-size:.875rem;cursor:pointer;transition:.2s}
 .afchip:hover{background:var(--gold);color:var(--ongold)}
 .afchip span{opacity:.7;font-size:.875rem}
 
 /* теги-чипы на странице товара */
 .tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .tagchip{display:inline-block;border:1px solid var(--line2);color:var(--text);background:var(--wash);padding:7px 14px;border-radius:0;font-size:.875rem;text-decoration:none;transition:.25s;white-space:nowrap}
-.tagchip:hover{border-color:var(--gold);color:var(--gold2);background:rgba(43,26,20,.08)}
+.tagchip:hover{border-color:var(--gold);color:var(--gold2);background:rgba(14,26,48,.08)}
 
 /* CRM · редактирование товара */
 .edit-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
@@ -458,7 +456,7 @@ footer{border-top:1px solid var(--line);padding:56px 4vw 26px;background:var(--b
 /* бейдж начисляемых баллов на карточках/товаре */
 .earn-pts{font-size:.875rem;color:var(--gold);margin-top:6px;font-weight:600}
 
-.earn-note{font-size:.875rem;color:var(--gold2);background:rgba(43,26,20,.07);border:1px solid var(--line);border-radius:var(--rad);padding:10px 14px;margin-bottom:18px;font-weight:400}
+.earn-note{font-size:.875rem;color:var(--gold2);background:rgba(14,26,48,.07);border:1px solid var(--line);border-radius:var(--rad);padding:10px 14px;margin-bottom:18px;font-weight:400}
 /* баллы прячем у гостей (как и цену) */
 
 
@@ -503,7 +501,7 @@ footer{border-top:1px solid var(--line);padding:56px 4vw 26px;background:var(--b
 .week-body{padding:8px;display:flex;flex-direction:column;gap:6px}
 .week-empty{color:var(--muted);text-align:center;font-size:.9rem;opacity:.4;margin-top:18px}
 .week-item{border:1px solid var(--line2);border-radius:0;background:var(--panel);padding:7px 9px;font-size:.875rem;line-height:1.4;cursor:default}
-.week-item.is-new{border-color:var(--gold);background:rgba(43,26,20,.07)}
+.week-item.is-new{border-color:var(--gold);background:rgba(14,26,48,.07)}
 .week-item b{display:block;color:var(--gold2)}
 .week-item span{color:var(--muted);font-size:.875rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
@@ -585,7 +583,7 @@ body.no-scroll{overflow:hidden}
 .product-actions{align-items:center}
 /* «В избранное» на странице товара — обычная кнопка под высоту остальных */
 .wish-page{display:inline-flex;align-items:center;gap:8px}
-.wish-page.on{border-color:var(--gold);color:var(--gold2);background:rgba(43,26,20,.08)}
+.wish-page.on{border-color:var(--gold);color:var(--gold2);background:rgba(14,26,48,.08)}
 /* кнопка «убрать» на карточке страницы избранного */
 .wish-remove{pointer-events:auto;width:32px;height:32px;flex-shrink:0;border:1px solid var(--line);border-radius:50%;background:rgba(10,10,13,.55);color:var(--muted);font-size:.875rem;line-height:1;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;justify-content:center}
 .wish-remove:hover{border-color:var(--red);color:var(--red);background:rgba(138,75,16,.1)}
@@ -593,3 +591,4 @@ body.no-scroll{overflow:hidden}
 
 /* ============ БЕГУЩАЯ СТРОКА-ПРЕДУПРЕЖДЕНИЕ (демо-версия) ============ */
 /* глобальная полоса «демо-версия» — над хедером, на всех страницах */
+html,body{font-synthesis:none}

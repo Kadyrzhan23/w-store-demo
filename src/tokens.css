@@ -1,15 +1,16 @@
-/* CHASI.UZ · «Футляр». Орех, серый лён, белый; вишнёвый только у главного действия. */
+/* CHASI.UZ · белый лист и тёмно-синие чернила. Других цветов нет: цвет дают фотографии часов. */
 :root{
-  --walnut:#2b1a14; --linen:#d9d8d2; --cherry:#a3172e;
-  /* фон первого экрана. Сюда же попадает цвет края будущей анимации */
-  --stage:#2b1a14;
-  --wide:1760px; --pad:clamp(16px,4vw,72px); --hdr:64px;
-  --bg:var(--linen); --bg2:#cfcdc6; --panel:#fff; --panel2:#fff;
-  --text:#2b1a14; --muted:#62534b; --line:rgba(43,26,20,.32); --line2:rgba(43,26,20,.18);
-  --gold:#2b1a14; --gold2:#2b1a14; --gold3:#2b1a14; --ongold:#fff;
+  --ink:#0e1a30;
+  /* фон первого экрана. Край будущей анимации должен быть этого же цвета */
+  --stage:#fff;
+  --wide:1760px; --pad:clamp(16px,4vw,72px); --hdr:68px;
+  --bg:#fff; --bg2:#fff; --panel:#fff; --panel2:#fff;
+  --text:var(--ink); --muted:#556074; --line:rgba(14,26,48,.18); --line2:rgba(14,26,48,.14);
+  --gold:var(--ink); --gold2:var(--ink); --gold3:var(--ink); --ongold:#fff;
   --green:#2a6139; --red:#87480d; --blue:#3c4f5c;
-  --soft:rgba(43,26,20,.5); --wash:rgba(43,26,20,.07);
-  --serif:'Sofia Sans Extra Condensed Variable','Arial Narrow',sans-serif;
-  --sans:'Sofia Sans Variable',Arial,sans-serif;
+  --soft:rgba(14,26,48,.55); --wash:rgba(14,26,48,.05);
+  /* в Forum нет узбекской ʻ, её берём из Onest */
+  --serif:'Forum','Onest Variable',Georgia,serif;
+  --sans:'Onest Variable',Arial,sans-serif;
   --shadow:none; --rad:0px; --btnrad:0px; --imgrad:0px;
 }

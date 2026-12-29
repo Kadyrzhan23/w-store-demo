@@ -11,7 +11,7 @@ export default function Wishlist() {
   const items = ids.flatMap(id => shop.filter(p => p.id === id))
 
   return (
-    <section className="band linen">
+    <section className="band">
       <h1 className="big">{items.length ? t('wish.label') : t('wish.empty')}</h1>
       {items.length
         ? <div className="watches three">{items.map(p => <WatchCard key={p.id} p={p} onRemove={() => remove(p.id)} />)}</div>

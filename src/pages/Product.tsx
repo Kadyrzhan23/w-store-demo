@@ -29,7 +29,7 @@ export default function Product() {
 
   if (!p) {
     return (
-      <section className="band linen">
+      <section className="band">
         <h1 className="big">{t('product.notFound')}</h1>
         <p className="lead">{t('product.notFoundText')}</p>
         <Link className="btn btn-gold" to="/catalog">{t('product.toCatalog')}</Link>
@@ -55,7 +55,7 @@ export default function Product() {
 
   return (
     <>
-      <section className="band linen pd">
+      <section className="band pd">
         <div className="pd-media">
           <WatchVisual product={p} n={shot} eager sizes="(max-width: 900px) 100vw, 45vw" />
           {shots > 1 && (
@@ -90,7 +90,7 @@ export default function Product() {
         </div>
       </section>
       {related.length > 0 && (
-        <section className="band white">
+        <section className="band">
           <h2>{t('product.similarTitle')}</h2>
           <div className="watches three">{related.map(r => <WatchCard key={r.id} p={r} />)}</div>
         </section>
