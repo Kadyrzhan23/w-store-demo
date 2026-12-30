@@ -21,7 +21,7 @@ export default function Home() {
 
   return (
     <>
-      <CaseHero watches={shop.slice(0, 8)} />
+      <CaseHero />
 
       <section className="band">
         <div className="head">
