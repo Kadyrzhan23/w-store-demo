@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { CartItem, products } from '../data/mock'
+import { CartItem, giftSets, products } from '../data/mock'
 
 /* ============ Корзина (localStorage, без сервера) ============ */
 
@@ -20,7 +20,9 @@ function load(): CartItem[] {
 const GKEY = 'chasi-giftset'
 function loadGiftSet(): number | null {
   const raw = localStorage.getItem(GKEY)
-  return raw ? Number(raw) : null
+  const id = raw ? Number(raw) : null
+  // набор могли убрать из продажи
+  return giftSets.some(g => g.id === id) ? id : null
 }
 
 type CartCtx = {

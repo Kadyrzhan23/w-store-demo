@@ -39,7 +39,7 @@ export default function GiftSets() {
               <div key={g.id} className={`gift-card ${active ? 'on' : ''}`}>
                 {/* рисунок набора (blender-hero/gift-boxes), а не фото товара. Настоящие снимки класть в public/gifts */}
                 <div className="gift-photo">
-                  <img src={`./gifts/box-${g.id}-1200.jpg`} srcSet={`./gifts/box-${g.id}-640.jpg 640w, ./gifts/box-${g.id}-1200.jpg 1200w`} sizes="(max-width: 760px) 100vw, 46vw" width={1200} height={800} alt="" loading="lazy" decoding="async" />
+                  <img src={`./gifts/box-${g.id}-1200.jpg`} srcSet={`./gifts/box-${g.id}-640.jpg 640w, ./gifts/box-${g.id}-1200.jpg 1200w`} sizes="(max-width: 1000px) 100vw, 30vw" width={1200} height={800} alt="" loading="lazy" decoding="async" />
                   {(active || g.popular) && <span>{active ? t('gift.chosen') : t('gift.popular')}</span>}
                 </div>
                 <h2>{gt.name}</h2>

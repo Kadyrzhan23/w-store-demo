@@ -222,14 +222,14 @@ footer p{margin-top:12px;max-width:26em}
   .spec-table{font-size:1.05rem}
 }
 /* подарочные наборы: каждый узнаётся по своей коробке */
-.gifts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,4.5vw,72px) clamp(20px,3vw,48px);margin-top:20px}
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(40px,4.5vw,72px) clamp(20px,3vw,48px);margin-top:20px}
 .gifts .gift-card{border:0;padding:0}
 .gift-photo{position:relative;margin-bottom:8px}
 .gift-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .gift-photo span{position:absolute;left:0;top:0;border:1px solid var(--ink);background:#fff;color:var(--ink);padding:4px 12px;font-size:.95rem}
 .gift-card.on .gift-photo img{outline:2px solid var(--ink);outline-offset:-2px}
-.gift-card h2{font-size:clamp(1.9rem,2.6vw,2.6rem);margin-bottom:6px}
+.gift-card h2{font-size:clamp(1.8rem,2.2vw,2.2rem);margin-bottom:6px}
 .gift-items li{font-size:1rem}
 .gift-row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:auto}
-@media(max-width:760px){.gifts{grid-template-columns:1fr}}
+@media(max-width:1000px){.gifts{grid-template-columns:1fr;max-width:640px}}
 .toast:not(.show){visibility:hidden;transition:transform .55s,visibility 0s .55s}
