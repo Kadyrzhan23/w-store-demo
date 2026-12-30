@@ -22,7 +22,7 @@ export default function GiftSets() {
 
   return (
     <>
-      <section style={{ padding: '50px 4vw 10px' }}>
+      <section style={{ padding: '50px var(--pad) 10px' }}>
         <span className="sec-label">{t('gift.label')}</span>
         <h1 className="big" style={{ fontSize: 'clamp(2.4rem,4.5vw,4rem)' }}>{t('gift.titleA')} <em>{t('gift.titleEm')}</em></h1>
         <p className="muted" style={{ maxWidth: 640, marginTop: 16, lineHeight: 1.7, fontWeight: 400 }}>
@@ -30,22 +30,25 @@ export default function GiftSets() {
         </p>
       </section>
 
-      <section style={{ padding: '20px 4vw 60px' }}>
-        <div className="grid3">
+      <section style={{ padding: '20px var(--pad) 60px' }}>
+        <div className="gifts">
           {giftSets.map(g => {
             const active = giftSetId === g.id
             const gt = giftSetText(lang, g.id, { name: g.name, tagline: g.tagline, items: g.items })
             return (
               <div key={g.id} className={`gift-card ${active ? 'on' : ''}`}>
-                {g.popular && <div className="badge gold">{t('gift.popular')}</div>}
-                {active && <div className="badge" style={{ left: 12, right: 'auto', color: 'var(--gold2)', borderColor: 'var(--gold)' }}>{t('gift.chosen')}</div>}
-                <h3>{gt.name}</h3>
+                {/* настроение набора: кожа, море, дерево, атлас. Это оформление, а не фото товара */}
+                <div className="gift-photo">
+                  <img src={`./gifts/${g.id}-1200.jpg`} srcSet={`./gifts/${g.id}-640.jpg 640w, ./gifts/${g.id}-1200.jpg 1200w`} sizes="(max-width: 760px) 100vw, 46vw" width={1200} height={800} alt="" loading="lazy" decoding="async" />
+                  {(active || g.popular) && <span>{active ? t('gift.chosen') : t('gift.popular')}</span>}
+                </div>
+                <h2>{gt.name}</h2>
                 <div className="cat">{gt.tagline}</div>
                 <ul className="gift-items">
                   {gt.items.map(it => <li key={it}>{it}</li>)}
                 </ul>
-                <div className="price" style={{ marginBottom: 6 }}>+{money(g.price, lang)}</div>
-                <div className="product-actions" style={{ marginTop: 16 }}>
+                <div className="gift-row">
+                  <div className="price">+{money(g.price, lang)}</div>
                   {active ? (
                     <button className="btn btn-ghost" onClick={() => setGiftSetId(null)}>{t('gift.remove')}</button>
                   ) : (
